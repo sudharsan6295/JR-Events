@@ -1,0 +1,4 @@
+# Not needed on Vercel: Netlify/Apache settings and the editing notes
+_headers
+.htaccess
+README.md

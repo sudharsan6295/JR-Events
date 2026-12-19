@@ -46,6 +46,7 @@ Everything below is a placeholder until the client sends the real details.
 
 ## Hosting
 
+- **Vercel:** import the GitHub repository and set **Root Directory** to `site` (framework preset: Other, no build command). `vercel.json` sets the security and caching headers, Vercel serves `404.html` for missing pages, and `.vercelignore` leaves out the Netlify/Apache files and this README.
 - **Netlify or Cloudflare Pages:** drag in the `site` folder. `_headers` is applied automatically, `404.html` is served for missing pages, and text files are compressed.
 - **Apache shared hosting:** upload the contents of `site` to `public_html`. `.htaccess` sets the headers, 404 page, HTTPS redirect and compression. Turn on the free SSL certificate in the host's panel first.
 - **After going live:**
@@ -53,7 +54,7 @@ Everything below is a placeholder until the client sends the real details.
   - Submit `sitemap.xml` in Google Search Console.
   - If the domain sends email, set up SPF, DKIM and DMARC records with the email provider.
 
-The security policy only allows files from the site itself. If you later add an outside service (analytics, a form service, embedded maps or videos), add its address to the `Content-Security-Policy` line in both `_headers` and `.htaccess`, or the browser will block it.
+The security policy only allows files from the site itself. If you later add an outside service (analytics, a form service, embedded maps or videos), add its address to the `Content-Security-Policy` line in `vercel.json`, `_headers` and `.htaccess`, or the browser will block it.
 
 ## How the booking forms work
 
