@@ -89,6 +89,7 @@ h3{font-size:1.45rem;letter-spacing:-.015em}
 /* ---------- inner page hero ---------- */
 .page-hero{position:relative;min-height:68vh;display:flex;align-items:flex-end;overflow:hidden;padding:160px 0 100px}
 .page-hero .wrap{position:relative;z-index:2}
+.page-hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .page-hero h1{font-size:clamp(2.8rem,7.6vw,6.6rem);font-weight:800;letter-spacing:-.045em;line-height:.95;margin:18px 0 22px;max-width:13ch;text-shadow:0 0 50px rgba(255,61,110,.3)}
 
 /* ---------- sections ---------- */
