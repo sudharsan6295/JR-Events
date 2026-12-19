@@ -25,6 +25,78 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#08030A">
+<!-- Structured data for search. Placeholder phone, email, hours and area: update with the client details before launch (see README). -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LocalBusiness",
+ "@id": "https://www.jrevents.example/#business",
+ "name": "JR Events",
+ "description": "Stage backdrops, sound and lighting for weddings, receptions, corporate events and celebrations, designed, built and run by one crew.",
+ "url": "https://www.jrevents.example/",
+ "logo": "https://www.jrevents.example/assets/img/icon-512.png",
+ "image": "https://www.jrevents.example/assets/img/og-image.png",
+ "telephone": "+91 00000 00000",
+ "email": "hello@example.com",
+ "priceRange": "₹₹",
+ "areaServed": {
+  "@type": "Country",
+  "name": "India"
+ },
+ "openingHoursSpecification": [
+  {
+   "@type": "OpeningHoursSpecification",
+   "dayOfWeek": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday"
+   ],
+   "opens": "09:00",
+   "closes": "20:00"
+  }
+ ],
+ "makesOffer": [
+  {
+   "@type": "Offer",
+   "itemOffered": {
+    "@type": "Service",
+    "name": "Stage backdrops"
+   }
+  },
+  {
+   "@type": "Offer",
+   "itemOffered": {
+    "@type": "Service",
+    "name": "Sound systems"
+   }
+  },
+  {
+   "@type": "Offer",
+   "itemOffered": {
+    "@type": "Service",
+    "name": "Event lighting"
+   }
+  },
+  {
+   "@type": "Offer",
+   "itemOffered": {
+    "@type": "Service",
+    "name": "Stage and seating"
+   }
+  },
+  {
+   "@type": "Offer",
+   "itemOffered": {
+    "@type": "Service",
+    "name": "Entrance arches"
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
