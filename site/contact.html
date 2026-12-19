@@ -37,10 +37,10 @@
       <p style="margin-top:10px;max-width:56ch">Fill in what you know. Your details open in WhatsApp, ready to send.</p>
       <form class="form" data-wa-form>
         <label>Your name<input id="f-name" name="Name" autocomplete="name" required></label>
-        <label>Phone<input id="f-phone" name="Phone" type="tel" autocomplete="tel" required></label>
+        <label>Phone<input id="f-phone" name="Phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210" pattern="[0-9 +\-]{10,16}" title="Use 10 to 16 digits. Spaces, + and - are fine." required></label>
         <label>Occasion<select id="f-occasion" name="Occasion"><option>Wedding</option><option>Reception</option><option>Engagement</option><option>Sangeet</option><option>Corporate event</option><option>Birthday or anniversary</option><option>Something else</option></select></label>
         <label>Date<input id="f-date" type="date" name="Date" required></label>
-        <label>Venue or area<input id="f-venue" name="Venue" placeholder="Hall name or area"></label>
+        <label>Venue or area (optional)<input id="f-venue" name="Venue" placeholder="Hall name or area"></label>
         <label>Guests<input id="f-guests" type="number" name="Guests" min="10" step="10" value="300"></label>
         <fieldset class="full" style="border:0"><legend style="margin-bottom:10px">What you need</legend>
           <div class="checks">
@@ -52,7 +52,7 @@
             <label><input id="f-services-entrance-arch" type="checkbox" name="services" value="Entrance arch">Entrance arch</label>
             <label><input id="f-services-dj" type="checkbox" name="services" value="DJ">DJ</label>
           </div></fieldset>
-        <label class="full">Anything else<textarea id="f-notes" name="Notes" placeholder="Colours, theme, timings, a photo you liked…"></textarea></label>
+        <label class="full">Anything else (optional)<textarea id="f-notes" name="Notes" placeholder="Colours, theme, timings, a photo you liked…"></textarea></label>
         <div class="full"><button class="btn velvet" type="submit">Send on WhatsApp</button></div>
         <p class="form-note full" aria-live="polite">We only use these details to reply to you.</p>
       </form>

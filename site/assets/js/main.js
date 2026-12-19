@@ -172,6 +172,9 @@ if (W) {
 }
 
 /* ---------- booking forms → WhatsApp ---------- */
+/* event dates can't be in the past (local date, not UTC) */
+{ const d = new Date(), today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  $$("form[data-wa-form] input[type=date]").forEach(i => { i.min = today; }); }
 $$("form[data-wa-form]").forEach(form => form.addEventListener("submit", e => {
   e.preventDefault();
   if (!form.reportValidity()) return;
