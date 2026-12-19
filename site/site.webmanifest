@@ -1,0 +1,13 @@
+{
+  "name": "JR Events",
+  "short_name": "JR Events",
+  "description": "Backdrops, sound and lighting for weddings, receptions and corporate events.",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#08030A",
+  "theme_color": "#08030A",
+  "icons": [
+    { "src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
