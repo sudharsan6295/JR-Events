@@ -3,8 +3,12 @@
 const CONFIG = {
   whatsapp: "910000000000",          // country code + number, digits only
   phone: "+91 00000 00000",
-  email: "hello@example.com"
+  email: "hello@example.com",
+  hours: "Mon–Sat, 9am–8pm"          // shown in every footer and on the contact page
 };
+/* Also update before launch: the placeholder domain (www.jrevents.example) in every
+   page's <head>, robots.txt and sitemap.xml, and the JSON-LD block in index.html.
+   See README, "Before launch". */
 /* ========================================================= */
 
 const root = document.documentElement;
@@ -19,6 +23,7 @@ $$("[data-email]").forEach(el => { el.href = "mailto:" + CONFIG.email; if (!el.c
 $$("[data-wa]").forEach(el => { el.href = waLink(el.dataset.wa || "Hi JR Events, I'd like to plan an event."); el.target = "_blank"; el.rel = "noopener"; });
 $$("[data-phone-text]").forEach(el => el.textContent = CONFIG.phone);
 $$("[data-email-text]").forEach(el => el.textContent = CONFIG.email);
+$$("[data-hours]").forEach(el => el.textContent = CONFIG.hours);
 $$("[data-year]").forEach(el => el.textContent = new Date().getFullYear());
 
 /* ---------- header + mobile menu ---------- */
