@@ -71,19 +71,19 @@ h3{font-size:1.3rem;letter-spacing:-.01em}
 .menu-open .menu-toggle i::after{top:0;transform:rotate(-45deg)}
 
 /* ---------- stage pieces ---------- */
-.stage-bg{position:relative;background:radial-gradient(ellipse 70% 60% at var(--sx,50%) 38%,#2a0915 0%,#13050b 45%,var(--void) 80%)}
+.stage-bg{position:relative;background:radial-gradient(ellipse 70% 60% at var(--sx,50%) 38%,#320b1a 0%,#15050c 45%,var(--void) 80%)}
 /* LED-wall dot matrix behind the stage */
 .stage-bg::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,rgba(255,226,200,.07) 1px,transparent 1.7px) 0 0/16px 16px;-webkit-mask:radial-gradient(ellipse 55% 45% at 50% 42%,#000,transparent 78%);mask:radial-gradient(ellipse 55% 45% at 50% 42%,#000,transparent 78%)}
-.cone{position:absolute;left:var(--sx,50%);top:-6vh;width:90vmin;height:115%;transform:translateX(-50%);pointer-events:none;mix-blend-mode:screen;background:conic-gradient(from 168deg at 50% 0,transparent 0deg,rgba(255,240,222,.06) 7deg,rgba(255,240,222,.13) 12deg,rgba(255,240,222,.06) 17deg,transparent 24deg);filter:blur(8px)}
-.cone::before,.cone::after{content:"";position:absolute;inset:0;transform-origin:50% 0;background:conic-gradient(from 174deg at 50% 0,transparent,rgba(255,61,110,.14) 5deg,transparent 11deg);filter:blur(6px);animation:sweep 16s ease-in-out infinite alternate}
-.cone::after{background:conic-gradient(from 174deg at 50% 0,transparent,rgba(242,212,155,.11) 5deg,transparent 11deg);animation-delay:-8s;animation-duration:19s}
+.cone{position:absolute;left:var(--sx,50%);top:-6vh;width:90vmin;height:115%;transform:translateX(-50%);pointer-events:none;mix-blend-mode:screen;background:conic-gradient(from 168deg at 50% 0,transparent 0deg,rgba(255,240,222,.09) 7deg,rgba(255,240,222,.2) 12deg,rgba(255,240,222,.09) 17deg,transparent 24deg);filter:blur(7px)}
+.cone::before,.cone::after{content:"";position:absolute;inset:0;transform-origin:50% 0;background:conic-gradient(from 174deg at 50% 0,transparent,rgba(255,61,110,.2) 5deg,transparent 11deg);filter:blur(6px);animation:sweep 16s ease-in-out infinite alternate}
+.cone::after{background:conic-gradient(from 174deg at 50% 0,transparent,rgba(242,212,155,.16) 5deg,transparent 11deg);animation-delay:-8s;animation-duration:19s}
 @keyframes sweep{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
 .floorboards{position:absolute;left:-20%;right:-20%;bottom:0;height:26%;transform:perspective(500px) rotateX(58deg);transform-origin:bottom;pointer-events:none;
-  background:linear-gradient(90deg,rgba(255,61,110,.1) 1px,transparent 1px) 50% 0/70px 100%,linear-gradient(rgba(255,61,110,.08) 1px,transparent 1px) 0 0/100% 36px,radial-gradient(ellipse 50% 70% at 50% 0,rgba(255,61,110,.14),transparent 70%),linear-gradient(#14050c,#040103);
+  background:linear-gradient(90deg,rgba(255,61,110,.1) 1px,transparent 1px) 50% 0/70px 100%,linear-gradient(rgba(255,61,110,.08) 1px,transparent 1px) 0 0/100% 36px,radial-gradient(ellipse 50% 70% at 50% 0,rgba(255,61,110,.2),transparent 70%),linear-gradient(#14050c,#040103);
   -webkit-mask:linear-gradient(transparent,#000 30%);mask:linear-gradient(transparent,#000 30%)}
 /* ---------- home hero ---------- */
 .hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:flex}
-.pool{position:absolute;left:var(--sx,50%);bottom:6vh;width:70vmin;height:14vmin;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(255,226,200,.14),rgba(255,61,110,.05) 45%,transparent 70%);pointer-events:none}
+.pool{position:absolute;left:var(--sx,50%);bottom:6vh;width:70vmin;height:14vmin;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(255,226,200,.22),rgba(255,61,110,.08) 45%,transparent 70%);pointer-events:none}
 .show{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:110px 5vw 90px;animation:rise 1s ease-out both}
 @keyframes rise{from{opacity:0;transform:scale(.96)}}
 .show h1{font-size:clamp(2.5rem,6.2vw,5.4rem);font-weight:600;line-height:1;letter-spacing:-.03em;margin:18px 0 22px}
