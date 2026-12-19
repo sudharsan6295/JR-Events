@@ -1,5 +1,5 @@
-# Security headers for Netlify or Cloudflare Pages.
-# Both hosts also serve 404.html automatically.
+# Security and caching headers for Netlify or Cloudflare Pages.
+# Both hosts also serve 404.html automatically and compress text files.
 # On an Apache host (Hostinger, GoDaddy shared hosting) use .htaccess instead.
 
 /*
@@ -10,3 +10,17 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin
+
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/css/*
+  Cache-Control: public, max-age=86400
+/assets/js/*
+  Cache-Control: public, max-age=86400
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/img/*
+  Cache-Control: public, max-age=2592000
