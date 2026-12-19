@@ -126,7 +126,7 @@ h3{font-size:1.45rem;letter-spacing:-.015em}
 .poster::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(400px circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.28),transparent 45%),linear-gradient(180deg,transparent 50%,rgba(0,0,0,.35));mix-blend-mode:soft-light;opacity:.9}
 .poster:hover,.poster:focus-visible{box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),0 0 0 1px rgba(255,61,110,.4),0 40px 70px -30px rgba(255,61,110,.55)}
 .poster .kind{font-size:.74rem;font-weight:700;align-self:flex-start;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.22);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
-.poster h3{font-size:clamp(1.7rem,2.3vw,2.2rem);font-weight:800;letter-spacing:-.035em;line-height:.98}
+.poster .p-title{display:block;font-family:var(--display);font-size:clamp(1.7rem,2.3vw,2.2rem);font-weight:800;letter-spacing:-.035em;line-height:.98}
 .poster .bot{display:flex;justify-content:space-between;gap:10px;font-size:.8rem;font-weight:600;padding:10px 14px;border-radius:14px;background:rgba(0,0,0,.22);backdrop-filter:blur(8px)}
 .poster svg{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
 .poster-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;perspective:1200px}

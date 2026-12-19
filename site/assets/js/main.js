@@ -89,9 +89,10 @@ const PRODUCTIONS = [
     art: () => `<path d="M70 520V250a100 100 0 0 1 200 0v270" fill="none" stroke="#C9A05B" stroke-width="4"/><path d="M95 520V255a75 75 0 0 1 150 0v265" fill="none" stroke="#6B0F22" stroke-width="2" opacity=".5"/>` }
 ];
 function posterHTML(p, i, tag = "button") {
-  return `<${tag} class="poster" ${tag === "button" ? `type="button" data-i="${i}" aria-label="${p.kind}: ${p.t}. View details"` : ""} data-cat="${p.cat}" style="background:${p.bg};color:${p.fg}">
+  /* The visible text is the button's name (title first), so voice-control users can say what they see. */
+  return `<${tag} class="poster" ${tag === "button" ? `type="button" data-i="${i}"` : ""} data-cat="${p.cat}" style="background:${p.bg};color:${p.fg}">
     <svg viewBox="0 0 340 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${p.art()}</svg>
-    <span class="kind">${p.kind}</span><h3>${p.t}</h3><span class="bot"><span>${p.bot[0]}</span><span>${p.bot[1]}</span></span></${tag}>`;
+    <span class="kind">${p.kind}</span><span class="p-title">${p.t}</span><span class="bot"><span>${p.bot[0]}</span><span>${p.bot[1]}</span></span>${tag === "button" ? `<span class="sr-only">, view details</span>` : ""}</${tag}>`;
 }
 $$("[data-posters]").forEach(el => {
   const list = el.dataset.posters === "featured" ? PRODUCTIONS.slice(0, 6) : PRODUCTIONS;
