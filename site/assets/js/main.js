@@ -115,7 +115,7 @@ const PRODUCTIONS = [
 ];
 function posterHTML(p, i, tag = "button") {
   /* The visible text is the button's name (title first), so voice-control users can say what they see. */
-  return `<${tag} class="poster" ${tag === "button" ? `type="button" data-i="${i}"` : ""} data-cat="${p.cat}" style="background:${p.bg};color:${p.fg}">
+  return `<${tag} class="poster" ${tag === "button" ? `type="button" data-i="${i}"` : ""} data-cat="${p.cat}" style="background:${p.bg};color:${p.fg};--pbg:${p.bg}">
     <svg viewBox="0 0 340 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${p.art()}</svg>
     <span class="kind">${p.kind}</span><span class="p-title">${p.t}</span><span class="bot"><span>${p.bot[0]}</span><span>${p.bot[1]}</span></span>${tag === "button" ? `<span class="sr-only">, view details</span>` : ""}</${tag}>`;
 }
