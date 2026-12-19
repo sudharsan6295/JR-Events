@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JR Events · The same hall, transformed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --emerald:#0B3B2E; --deep:#062019; --champagne:#E9D7A8; --gold:#C8A24A; --ivory:#F6F1E4; --sage:#7FA394;
+  --display:"Italiana",Georgia,serif; --body:"Jost",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+body{background:var(--deep);color:var(--ivory);font-family:var(--body);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--champagne);outline-offset:3px}
+
+header{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:22px 4vw;pointer-events:none}
+header>*{pointer-events:auto}
+.logo{font-family:var(--display);font-size:1.8rem;letter-spacing:.06em;text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 24px;border:1px solid var(--champagne);border-radius:999px;color:var(--champagne);font:500 .82rem var(--body);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;background:#06201988;backdrop-filter:blur(6px);cursor:pointer;transition:.25s}
+.btn:hover{background:var(--champagne);color:var(--deep)}
+.btn.solid{background:var(--champagne);color:var(--deep)}
+
+.dots{position:fixed;right:3vw;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;gap:14px}
+.dots a{width:10px;height:10px;border-radius:50%;border:1px solid var(--champagne);display:block}
+.dots a[aria-current="true"]{background:var(--champagne);transform:scale(1.3)}
+
+.scene{height:100vh;min-height:600px;scroll-snap-align:start;display:grid;grid-template-columns:minmax(300px,.75fr) 1.6fr;position:relative;overflow:hidden}
+.intro{scroll-snap-align:start;height:100vh;min-height:600px;display:flex;flex-direction:column;justify-content:center;padding:0 8vw;background:radial-gradient(ellipse at 70% 40%,#13503e,var(--deep) 70%)}
+.intro .eyebrow,.copy .eyebrow{font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.intro h1{font-family:var(--display);font-weight:400;font-size:clamp(3.4rem,9vw,8.4rem);line-height:.95;margin:20px 0 28px;max-width:12ch}
+.intro h1 em{font-style:normal;color:var(--champagne)}
+.intro p{max-width:46ch;font-size:1.15rem;color:#d9d2bf}
+.intro .scroll{margin-top:40px;display:flex;align-items:center;gap:14px;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sage)}
+.intro .scroll i{width:1px;height:50px;background:linear-gradient(var(--champagne),transparent);animation:drip 2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+.copy{padding:120px 3vw 60px 6vw;display:flex;flex-direction:column;justify-content:center;background:var(--emerald);position:relative;z-index:2}
+.count{font-family:var(--display);font-size:1.2rem;color:var(--sage);margin-bottom:18px}
+.copy h2{font-family:var(--display);font-weight:400;font-size:clamp(2.4rem,4.4vw,4rem);line-height:1;margin:14px 0 18px}
+.copy p{color:#d9d2bf;max-width:36ch}
+.changes{list-style:none;margin-top:26px;display:grid;gap:10px;border-top:1px solid #e9d7a833;padding-top:20px}
+.changes li{display:grid;grid-template-columns:90px 1fr;gap:10px;font-size:.95rem}
+.changes li span{color:var(--gold);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;padding-top:3px}
+
+.compare{position:relative;background:#111;cursor:ew-resize;touch-action:pan-y;user-select:none}
+.compare svg{position:absolute;inset:0;width:100%;height:100%}
+.compare .after{clip-path:inset(0 0 0 var(--pos,50%))}
+.handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:2px;background:var(--champagne);transform:translateX(-1px);z-index:3}
+.handle button{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:var(--champagne);color:var(--deep);border:0;font:600 1rem var(--body);cursor:ew-resize;box-shadow:0 10px 30px #0008}
+.tag{position:absolute;top:96px;z-index:2;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;padding:7px 14px;border-radius:999px;background:#000a;font-weight:500}
+.tag.b{left:24px}.tag.a{right:70px;background:var(--champagne);color:var(--deep)}
+
+.final{scroll-snap-align:start;min-height:100vh;display:grid;place-items:center;text-align:center;padding:100px 6vw;background:radial-gradient(ellipse at 50% 30%,#13503e,var(--deep) 70%)}
+.final h2{font-family:var(--display);font-weight:400;font-size:clamp(2.8rem,7vw,6rem);line-height:1;max-width:14ch;margin:20px auto}
+.final p{color:#d9d2bf;max-width:48ch;margin:0 auto 34px}
+.final .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.final footer{margin-top:80px;font-size:.8rem;color:var(--sage);letter-spacing:.1em}
+
+@media (max-width:900px){
+  html{scroll-snap-type:none}
+  .scene{grid-template-columns:1fr;grid-template-rows:auto 60vh;height:auto}
+  .copy{padding:90px 6vw 30px}.dots{display:none}.tag{top:16px}
+  header{background:#062019ee;padding:12px 5vw}.logo{font-size:1.4rem;white-space:nowrap}header .btn{padding:9px 14px;font-size:.7rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#top">JR Events</a><a class="btn" href="#contact">Book a site visit</a></header>
+<nav class="dots" id="dots" aria-label="Scenes"></nav>
+
+<section class="intro" id="top">
+  <div class="eyebrow">Backdrops · Sound · Lighting</div>
+  <h1>Same hall. <em>Different night.</em></h1>
+  <p>We take ordinary venues and turn them into weddings, receptions and corporate stages. Drag the handle in each scene to see the room before we arrived and after we finished.</p>
+  <div class="scroll"><i></i>Scroll through four rooms</div>
+</section>
+
+<div id="scenes"></div>
+
+<section class="final" id="contact"><div>
+  <div class="eyebrow" style="font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)">Your venue is next</div>
+  <h2>Send us a photo of the empty hall.</h2>
+  <p>We'll reply with a sketch of what it could look like on your day, with a quote for backdrop, sound and lighting.</p>
+  <div class="row"><a class="btn solid" id="wa" target="_blank" rel="noopener">Send it on WhatsApp</a><a class="btn" href="tel:+910000000000">Call us</a></div>
+  <footer>© JR Events · Weddings · Receptions · Corporate events</footer>
+</div></section>
+
+<script>
+const WHATSAPP="910000000000"; // replace with the real number
+document.getElementById("wa").href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hi JR Events, here's a photo of our venue. What could it look like?")}`;
+
+/* ---------- shared hall geometry ---------- */
+function hall(o){
+  const g=o.before;
+  const wall=g?"#8b8b86":o.wall, floor=g?"#6c6b66":o.floor, side=g?"#777671":o.side, ceil=g?"#9a9994":o.ceil;
+  let s=`<rect width="1000" height="600" fill="${ceil}"/>
+  <polygon points="0,0 170,90 170,430 0,600" fill="${side}"/><polygon points="1000,0 830,90 830,430 1000,600" fill="${side}"/>
+  <rect x="170" y="90" width="660" height="340" fill="${wall}"/>
+  <polygon points="170,430 830,430 1000,600 0,600" fill="${floor}"/>`;
+  if(g){
+    s+=[300,500,700].map(x=>`<rect x="${x-50}" y="40" width="100" height="8" fill="#e8e8e0"/>`).join("");
+    s+=`<rect x="330" y="380" width="340" height="50" fill="#5f5e59"/><rect x="330" y="380" width="340" height="6" fill="#53524d"/>`;
+    s+=`<rect x="200" y="200" width="60" height="90" fill="#7c7b76" stroke="#6a6964"/><rect x="740" y="200" width="60" height="90" fill="#7c7b76" stroke="#6a6964"/>`;
+    for(let r=0;r<3;r++)for(let c=0;c<8;c++){const x=200+c*82+r*-30+ (r*30),y=470+r*40;s+=`<rect x="${x+r*-20}" y="${y}" width="${30+r*4}" height="${24+r*3}" fill="#5a5954"/>`}
+    s+=`<text x="500" y="250" text-anchor="middle" font-family="Jost" font-size="16" letter-spacing="6" fill="#6f6e69">EMPTY HALL · 9:00 AM</text>`;
+  }
+  return s;
+}
+const fl=(x,y,r,c)=>{let s="";for(let i=0;i<5;i++){const a=i*1.2566;s+=`<circle cx="${(x+Math.cos(a)*r*.55).toFixed(1)}" cy="${(y+Math.sin(a)*r*.55).toFixed(1)}" r="${(r*.5).toFixed(1)}" fill="${c}"/>`}return s+`<circle cx="${x}" cy="${y}" r="${r*.25}" fill="#C8A24A"/>`};
+function chairs(col,ribbon){let s="";for(let r=0;r<3;r++)for(let c=0;c<8;c++){const x=200+c*82-r*20,y=470+r*40;s+=`<rect x="${x}" y="${y}" width="${30+r*4}" height="${24+r*3}" rx="4" fill="${col}"/>`;if(ribbon)s+=`<rect x="${x}" y="${y+8}" width="${30+r*4}" height="5" fill="${ribbon}"/>`}return s}
+const beam=(x,c,w=120,o=.3)=>`<polygon points="${x-6},0 ${x+6},0 ${x+w},430 ${x-w},430" fill="${c}" opacity="${o}"/>`;
+
+const SCENES=[
+  {id:"wedding",kind:"Wedding",title:"A community hall becomes a mandap",text:"A plain hall with tube lights, booked for a morning muhurtham. We had twelve hours.",
+   changes:[["Backdrop","Temple-style mandap with jasmine strings"],["Lighting","Warm wash, tube lights switched off"],["Sound","Clip-on mic for the priest, four speakers"],["Floor","Aisle runner and petal-lined chairs"]],
+   after:()=>hall({wall:"#3a1a10",floor:"#5a3220",side:"#2a120a",ceil:"#1d0b06"})+
+     `<rect x="170" y="90" width="660" height="340" fill="url(#warm)"/>`+
+     Array.from({length:30},(_,i)=>`<line x1="${190+i*22}" y1="90" x2="${190+i*22}" y2="${200+(i%3)*30}" stroke="#F6F1E4" stroke-width="3" stroke-dasharray="2 5"/>`).join("")+
+     `<rect x="330" y="380" width="340" height="50" fill="#8a2a12"/><rect x="330" y="376" width="340" height="8" fill="#C8A24A"/>`+
+     `<rect x="360" y="190" width="22" height="190" fill="#C8A24A"/><rect x="618" y="190" width="22" height="190" fill="#C8A24A"/><path d="M340 190h320l-34-46H374z" fill="#B3261E"/><path d="M400 144 500 96l100 48z" fill="#C8A24A"/>`+
+     Array.from({length:14},(_,i)=>fl(370+i*20,190,12,i%2?"#E9A825":"#F6F1E4")).join("")+
+     `<polygon points="460,430 540,430 640,600 360,600" fill="#B3261E"/>`+Array.from({length:20},(_,i)=>`<circle cx="${380+((i*53)%240)}" cy="${450+((i*29)%140)}" r="4" fill="#E9A825"/>`).join("")+
+     chairs("#E9D7A8","#B3261E")},
+  {id:"reception",kind:"Reception",title:"Ballroom to garden, in one afternoon",text:"A beige hotel ballroom the evening after the wedding. The couple wanted it to feel like a garden at night.",
+   changes:[["Backdrop","Thirty-foot flower wall with hanging greens"],["Lighting","Uplights in emerald, crystal chandeliers"],["Sound","DJ console, six speakers and subwoofers"],["Stage","Couple sofa and wide steps for photos"]],
+   after:()=>hall({wall:"#0e2a22",floor:"#1a1714",side:"#081a15",ceil:"#050f0c"})+
+     [190,300,700,810].map(x=>`<polygon points="${x-30},430 ${x+30},430 ${x+60},90 ${x-60},90" fill="#2f8a6a" opacity=".22"/>`).join("")+
+     `<rect x="250" y="110" width="500" height="270" rx="6" fill="#123a2f"/>`+
+     Array.from({length:120},(_,i)=>fl(265+(i%20)*24.5,125+Math.floor(i/20)*44,14,["#F6F1E4","#E8B4B8","#E9D7A8","#ffffff"][i%4])).join("")+
+     `<rect x="330" y="380" width="340" height="50" fill="#E9D7A8"/><rect x="420" y="320" width="160" height="60" rx="18" fill="#F6F1E4"/><rect x="410" y="340" width="20" height="40" rx="8" fill="#E9D7A8"/><rect x="570" y="340" width="20" height="40" rx="8" fill="#E9D7A8"/>`+
+     [320,680].map(x=>`<g><line x1="${x}" y1="0" x2="${x}" y2="40" stroke="#C8A24A"/>${Array.from({length:7},(_,i)=>`<circle cx="${x-30+i*10}" cy="${48+Math.abs(3-i)*-4+12}" r="4" fill="#fff8e0"/>`).join("")}<circle cx="${x}" cy="60" r="40" fill="#fff8e0" opacity=".12"/></g>`).join("")+
+     chairs("#2c2a26","#C8A24A")},
+  {id:"corporate",kind:"Corporate",title:"A convention hall ready for a keynote",text:"An exhibition hall with bare walls and concrete floors, set for a 600-person annual meet.",
+   changes:[["Screen","LED wall with side screens"],["Lighting","Blue beams, podium spot for cameras"],["Sound","Line arrays and podium mics"],["Seating","Theatre rows with a centre aisle"]],
+   after:()=>hall({wall:"#0a1024",floor:"#10162c",side:"#070b1a",ceil:"#04060f"})+
+     beam(250,"#5B8CFF")+beam(500,"#5B8CFF",160,.18)+beam(750,"#5B8CFF")+
+     `<rect x="300" y="120" width="400" height="230" fill="#162a6b"/>`+Array.from({length:40},(_,i)=>`<rect x="${300+(i%10)*40}" y="${120+Math.floor(i/10)*57.5}" width="40" height="57.5" fill="#5B8CFF" opacity="${.08+((i*7)%5)*.05}"/>`).join("")+
+     `<text x="500" y="230" text-anchor="middle" font-family="Jost" font-weight="600" font-size="30" fill="#fff" letter-spacing="4">ANNUAL MEET</text><text x="500" y="266" text-anchor="middle" font-family="Jost" font-size="15" fill="#c9d6ff" letter-spacing="6">BUILDING WHAT'S NEXT</text>`+
+     `<rect x="190" y="170" width="80" height="130" fill="#162a6b"/><rect x="730" y="170" width="80" height="130" fill="#162a6b"/>`+
+     [215,785].map(x=>Array.from({length:5},(_,i)=>`<rect x="${x-18}" y="${30+i*18}" width="36" height="16" rx="2" fill="#1c2544" stroke="#2c3a63"/>`).join("")).join("")+
+     `<rect x="330" y="380" width="340" height="50" fill="#1a2340"/><rect x="330" y="376" width="340" height="6" fill="#5B8CFF"/><rect x="590" y="330" width="40" height="50" fill="#2c3a63"/><ellipse cx="610" cy="385" rx="60" ry="10" fill="#fff6e0" opacity=".35"/>`+
+     chairs("#2c3a63")},
+  {id:"sangeet",kind:"Sangeet",title:"A banquet hall turned dance floor",text:"A banquet room with a low ceiling and carpet. The family wanted a night club for their sangeet.",
+   changes:[["Floor","Lit dance floor over the carpet"],["Lighting","Moving heads, haze and neon"],["Sound","DJ booth with dual subwoofers"],["Backdrop","Neon sign and mirror panels"]],
+   after:()=>hall({wall:"#1a0b2e",floor:"#120820",side:"#10061f",ceil:"#08030f"})+
+     beam(220,"#FF4FB8",140,.28)+beam(400,"#7C5CFF",140,.28)+beam(600,"#FF4FB8",140,.28)+beam(780,"#7C5CFF",140,.28)+
+     `<rect x="300" y="130" width="400" height="200" rx="100" fill="none" stroke="#FF4FB8" stroke-width="5"/><text x="500" y="250" text-anchor="middle" font-family="Italiana" font-size="64" fill="#FFD6F2">let's dance</text>`+
+     `<rect x="420" y="350" width="160" height="36" rx="6" fill="#2a1450"/><rect x="430" y="356" width="50" height="10" fill="#7C5CFF"/><rect x="520" y="356" width="50" height="10" fill="#FF4FB8"/>`+
+     Array.from({length:7},(_,r)=>Array.from({length:12},(_,c)=>{const y=440+r*22,x0=180-r*28,w=(640+r*56)/12;return `<rect x="${x0+c*w}" y="${y}" width="${w-2}" height="20" fill="${(r+c)%3===0?"#FF4FB8":(r+c)%3===1?"#7C5CFF":"#FFD6F2"}" opacity="${.25+((r*c)%4)*.15}"/>`}).join("")).join("")}
+];
+
+const host=document.getElementById("scenes"),dots=document.getElementById("dots");
+SCENES.forEach((s,i)=>{
+  const sec=document.createElement("section");sec.className="scene";sec.id=s.id;
+  sec.innerHTML=`<div class="copy"><div class="count">${String(i+1).padStart(2,"0")} / ${String(SCENES.length).padStart(2,"0")}</div>
+    <div class="eyebrow">${s.kind}</div><h2>${s.title}</h2><p>${s.text}</p>
+    <ul class="changes">${s.changes.map(([k,v])=>`<li><span>${k}</span>${v}</li>`).join("")}</ul></div>
+    <div class="compare" style="--pos:55%">
+      <svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${hall({before:true})}</svg>
+      <svg class="after" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${s.kind} setup after JR Events">
+        <defs><linearGradient id="warm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9A825" stop-opacity=".35"/><stop offset="1" stop-color="#E9A825" stop-opacity="0"/></linearGradient></defs>${s.after()}</svg>
+      <span class="tag b">Before</span><span class="tag a">After</span>
+      <div class="handle"><button role="slider" aria-label="Compare before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55">⟷</button></div>
+    </div>`;
+  host.appendChild(sec);
+  const a=document.createElement("a");a.href="#"+s.id;a.setAttribute("aria-label",`Scene ${i+1}: ${s.kind}`);dots.appendChild(a);
+
+  const cmp=sec.querySelector(".compare"),btn=sec.querySelector(".handle button");
+  const set=p=>{p=Math.max(0,Math.min(100,p));cmp.style.setProperty("--pos",p+"%");btn.setAttribute("aria-valuenow",Math.round(p))};
+  let drag=false;
+  cmp.addEventListener("pointerdown",e=>{drag=true;cmp.setPointerCapture(e.pointerId);const r=cmp.getBoundingClientRect();set((e.clientX-r.left)/r.width*100)});
+  cmp.addEventListener("pointermove",e=>{if(!drag)return;const r=cmp.getBoundingClientRect();set((e.clientX-r.left)/r.width*100)});
+  cmp.addEventListener("pointerup",()=>drag=false);
+  btn.addEventListener("keydown",e=>{const v=+btn.getAttribute("aria-valuenow");if(e.key==="ArrowLeft"){e.preventDefault();set(v-5)}if(e.key==="ArrowRight"){e.preventDefault();set(v+5)}});
+  sec._hint=()=>{if(sec._done||matchMedia("(prefers-reduced-motion: reduce)").matches)return;sec._done=true;const t0=performance.now();const f=t=>{const k=(t-t0)/1600;if(k>1){set(55);return}set(55+Math.sin(k*Math.PI*2)*25);requestAnimationFrame(f)};requestAnimationFrame(f)};
+});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=SCENES.findIndex(s=>s.id===e.target.id);[...dots.children].forEach((d,j)=>d.setAttribute("aria-current",String(j===i)));e.target._hint&&e.target._hint()}}),{threshold:.6});
+document.querySelectorAll(".scene").forEach(s=>io.observe(s));
+</script>
+</body>
+</html>

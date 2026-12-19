@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JR Events · Weddings, from the doorstep to the reception</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hind+Madurai:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --leaf:#1E4A2C; --deep:#12301C; --turmeric:#E9A825; --kumkum:#C8321E; --rice:#F7F3E8; --sandal:#D9B98A;
+  --display:"Gloock",Georgia,serif; --body:"Hind Madurai",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--leaf);color:var(--rice);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--turmeric);outline-offset:3px}
+.wrap{width:min(1200px,92vw);margin-inline:auto}
+
+header{position:absolute;inset:0 0 auto;z-index:5}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:84px}
+.logo{font-family:var(--display);font-size:1.6rem;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo svg{width:28px;height:28px}
+nav{display:flex;gap:30px;font-size:.95rem}nav a{text-decoration:none;opacity:.85}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;background:var(--turmeric);color:var(--deep);font:600 .95rem var(--body);text-decoration:none;border:0;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.line{background:transparent;color:var(--rice);border:1px solid #f7f3e866}
+
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;padding:110px 0 60px}
+.kicker{color:var(--turmeric);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:.78rem}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2.8rem,5.6vw,5rem);line-height:1.02;letter-spacing:-.015em;margin:16px 0 22px}
+h1 em{font-style:italic;color:var(--turmeric)}
+.lede{max-width:40ch;opacity:.85;font-size:1.08rem}
+.hero .actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.kolam-wrap{position:relative;aspect-ratio:1;max-width:560px;justify-self:center;width:100%}
+.kolam-wrap svg{width:100%;height:100%;overflow:visible}
+.kolam path{fill:none;stroke:var(--rice);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s cubic-bezier(.6,.1,.2,1)}
+.kolam.drawn path{stroke-dashoffset:0}
+.kolam circle.dot{fill:var(--turmeric);transition:r .3s,fill .3s}
+.kolam circle.dot.near{fill:var(--kumkum)}
+.kolam-wrap{margin-bottom:70px}
+.redraw{position:absolute;bottom:-72px;right:0;font-size:.85rem}
+.caption{position:absolute;bottom:-66px;left:0;font-size:.85rem;opacity:.7;max-width:30ch}
+
+section{padding:110px 0}
+.light{background:var(--rice);color:var(--deep)}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.05;letter-spacing:-.01em}
+.sec-intro{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:50px}
+.sec-intro p{opacity:.8;max-width:46ch}
+
+/* ceremonies timeline */
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);position:relative;margin-bottom:40px}
+.timeline::before{content:"";position:absolute;left:10%;right:10%;top:23px;height:2px;background:repeating-linear-gradient(90deg,var(--deep) 0 6px,transparent 6px 12px);opacity:.35}
+.tl{background:none;border:0;cursor:pointer;font:inherit;color:inherit;display:flex;flex-direction:column;align-items:center;gap:12px;position:relative;padding:0 6px}
+.tl .pip{width:48px;height:48px;border-radius:50%;background:var(--rice);border:2px solid var(--deep);display:grid;place-items:center;font:600 .9rem var(--body);transition:.25s}
+.tl[aria-selected="true"] .pip{background:var(--kumkum);color:var(--rice);border-color:var(--kumkum);transform:scale(1.12)}
+.tl .t{font-family:var(--display);font-size:1.2rem}
+.tl .d{font-size:.82rem;opacity:.65}
+.panel{display:grid;grid-template-columns:1fr 1.1fr;gap:0;background:var(--deep);color:var(--rice);border-radius:28px;overflow:hidden;min-height:400px}
+.panel .art{background:var(--leaf);display:grid;place-items:center;padding:30px}
+.panel .art svg{width:100%;max-width:360px;height:auto}
+.panel .info{padding:44px}
+.panel h3{font-family:var(--display);font-weight:400;font-size:2.1rem;margin-bottom:8px}
+.panel .info>p{opacity:.8;margin-bottom:26px}
+.panel dl{display:grid;grid-template-columns:auto 1fr;gap:14px 22px;border-top:1px solid #f7f3e833;padding-top:22px}
+.panel dt{color:var(--turmeric);font-weight:600;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;padding-top:3px}
+.panel dd{opacity:.9}
+.art svg *{transition:opacity .4s}
+
+/* mandaps */
+.mandaps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.mandap{position:relative;border-radius:200px 200px 22px 22px;overflow:hidden;background:var(--deep);aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:flex-end;padding:30px;color:var(--rice);isolation:isolate}
+.mandap svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;transition:transform .6s}
+.mandap:hover svg{transform:scale(1.05)}
+.mandap h3{font-family:var(--display);font-weight:400;font-size:1.7rem}
+.mandap p{font-size:.95rem;opacity:.85;max-height:0;overflow:hidden;transition:max-height .4s}
+.mandap:hover p,.mandap:focus-within p{max-height:140px}
+.mandap::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,#12301Cee);z-index:-1}
+
+/* sound */
+.sound{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}
+.sound ul{list-style:none;display:grid;gap:22px;margin-top:30px}
+.sound li{display:grid;grid-template-columns:44px 1fr;gap:16px}
+.sound li svg{width:44px;height:44px}
+.sound li strong{display:block;font-family:var(--display);font-weight:400;font-size:1.3rem}
+.sound li span{opacity:.8}
+.wave{display:flex;gap:5px;align-items:center;height:240px}
+.wave i{flex:1;background:var(--turmeric);border-radius:4px;animation:w 1.6s ease-in-out infinite}
+@keyframes w{50%{transform:scaleY(.3)}}
+
+/* cta */
+.cta{text-align:center;padding:120px 0;background:var(--deep);position:relative;overflow:hidden}
+.cta h2{max-width:18ch;margin:0 auto 18px}
+.cta form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.cta input{background:transparent;border:1px solid #f7f3e866;color:var(--rice);padding:13px 18px;border-radius:999px;font:500 1rem var(--body);color-scheme:dark}
+footer{background:var(--deep);border-top:1px solid #f7f3e822;padding:26px 0;font-size:.85rem;opacity:.75}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media (max-width:900px){
+  .hero,.sec-intro,.panel,.sound{grid-template-columns:1fr}
+  .mandaps{grid-template-columns:1fr}.mandap{aspect-ratio:4/3;border-radius:28px}.mandap p{max-height:none}
+  .timeline{grid-template-columns:repeat(5,minmax(96px,1fr));overflow-x:auto;padding-bottom:10px}
+  nav{display:none}.panel .info{padding:30px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#"><svg viewBox="0 0 28 28" fill="none" stroke="#E9A825" stroke-width="2"><path d="M14 2c4 4 4 8 0 12-4-4-4-8 0-12zM14 26c-4-4-4-8 0-12 4 4 4 8 0 12zM2 14c4-4 8-4 12 0-4 4-8 4-12 0zM26 14c-4 4-8 4-12 0 4-4 8-4 12 0z"/></svg>JR Events</a>
+  <nav><a href="#ceremonies">Ceremonies</a><a href="#mandap">Mandaps</a><a href="#sound">Sound</a></nav>
+  <a class="btn line" href="#date">Check your date</a>
+</div></header>
+
+<main class="wrap hero">
+  <div>
+    <div class="kicker">Weddings · Receptions · Celebrations</div>
+    <h1>Every wedding begins at the <em>doorstep.</em></h1>
+    <p class="lede">A kolam at the entrance, a mandap that frames the muhurtham, a reception stage your guests photograph all night. We design and build all of it, with sound that carries every mantra and every toast.</p>
+    <div class="actions"><a class="btn" href="#date">Share your muhurtham date</a><a class="btn line" href="#ceremonies">See what we set up</a></div>
+  </div>
+  <div class="kolam-wrap">
+    <svg viewBox="-20 -20 440 440" id="kolam" class="kolam" role="img" aria-label="A kolam pattern drawing itself"></svg>
+    <span class="caption">Move your cursor over the dots. Each kolam is drawn fresh.</span>
+    <button class="btn line redraw" id="redraw">Draw another</button>
+  </div>
+</main>
+
+<section class="light" id="ceremonies"><div class="wrap">
+  <div class="sec-intro"><h2>Five ceremonies, one team</h2><p>Each ceremony needs a different stage, different light and different sound. Pick one to see what we bring for it.</p></div>
+  <div class="timeline" role="tablist" aria-label="Wedding ceremonies in order" id="tl"></div>
+  <div class="panel" role="tabpanel" id="panel" aria-live="polite">
+    <div class="art" id="art"></div>
+    <div class="info"><h3 id="pTitle"></h3><p id="pText"></p><dl id="pList"></dl></div>
+  </div>
+</div></section>
+
+<section id="mandap"><div class="wrap">
+  <div class="sec-intro"><h2>Choose the frame for your muhurtham</h2><p>Every mandap is built to the size of your hall and the number of family members on stage. Hover a style to read more.</p></div>
+  <div class="mandaps">
+    <article class="mandap" tabindex="0">
+      <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="#244f33"/><g fill="#D9B98A"><rect x="40" y="120" width="22" height="260"/><rect x="238" y="120" width="22" height="260"/><path d="M20 120h260l-30-50H50z"/><path d="M60 70 150 20l90 50z" fill="#E9A825"/></g><g fill="#C8321E"><circle cx="51" cy="140" r="8"/><circle cx="249" cy="140" r="8"/></g><g stroke="#F7F3E8" stroke-width="2" fill="none" opacity=".6"><path d="M62 150q88 50 176 0M62 190q88 50 176 0"/></g></svg>
+      <h3>Temple pillars</h3><p>Carved-look pillars, brass bells and a tiered gopuram top. Marigold and jasmine strings between the columns.</p></article>
+    <article class="mandap" tabindex="0">
+      <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="#2b5a3a"/><g id="fl"></g><path d="M40 380V160q110-110 220 0v220" fill="none" stroke="#F7F3E8" stroke-width="3"/></svg>
+      <h3>Floral canopy</h3><p>A dome of fresh flowers hung over the couple, with hanging strings of rajnigandha at the sides.</p></article>
+    <article class="mandap" tabindex="0">
+      <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="#1a3d26"/><g fill="none" stroke="#E9A825" stroke-width="3"><rect x="50" y="90" width="200" height="290"/><rect x="75" y="115" width="150" height="265"/></g><g fill="#F7F3E8" opacity=".9"><circle cx="50" cy="90" r="10"/><circle cx="250" cy="90" r="10"/></g><path d="M50 90q100 60 200 0" stroke="#F7F3E8" stroke-width="2" fill="none"/></svg>
+      <h3>Contemporary frame</h3><p>Clean gold frames, sheer fabric and warm light. Built for hotel ballrooms and smaller halls.</p></article>
+  </div>
+</div></section>
+
+<section class="light" id="sound"><div class="wrap sound">
+  <div>
+    <div class="kicker" style="color:var(--kumkum)">Sound for ceremonies</div>
+    <h2 style="margin-top:12px">The priest at the front, heard at the back.</h2>
+    <ul>
+      <li><svg viewBox="0 0 44 44" fill="none" stroke="#C8321E" stroke-width="2"><rect x="16" y="4" width="12" height="22" rx="6"/><path d="M10 20a12 12 0 0 0 24 0M22 32v8M14 40h16"/></svg><div><strong>Clip-on mics for the priest</strong><span>Hands stay free for the rituals; mantras stay clear in every row.</span></div></li>
+      <li><svg viewBox="0 0 44 44" fill="none" stroke="#C8321E" stroke-width="2"><path d="M6 30c8-14 24-14 32 0M14 30v8M30 30v8"/><circle cx="22" cy="14" r="6"/></svg><div><strong>Live music, balanced</strong><span>Nadaswaram, thavil or a live band, miked so it fills the hall without drowning conversation.</span></div></li>
+      <li><svg viewBox="0 0 44 44" fill="none" stroke="#C8321E" stroke-width="2"><rect x="8" y="6" width="28" height="32" rx="4"/><circle cx="22" cy="26" r="7"/><circle cx="22" cy="13" r="3"/></svg><div><strong>Speakers placed for guests</strong><span>Delay speakers for long halls, so the last table hears the same moment as the first.</span></div></li>
+    </ul>
+  </div>
+  <div class="wave" aria-hidden="true" id="wave"></div>
+</div></section>
+
+<section class="cta" id="date"><div class="wrap">
+  <div class="kicker">Dates fill early in wedding season</div>
+  <h2 style="margin-top:14px">Tell us your muhurtham date and venue.</h2>
+  <p style="opacity:.8">We'll confirm availability and send a first idea within a day.</p>
+  <form id="dateForm">
+    <label class="sr" for="d" style="position:absolute;left:-9999px">Wedding date</label><input type="date" id="d" required>
+    <label for="v" style="position:absolute;left:-9999px">Venue</label><input type="text" id="v" placeholder="Venue or city" required>
+    <button class="btn" type="submit">Check availability on WhatsApp</button>
+  </form>
+</div></section>
+<footer><div class="wrap"><span>© JR Events</span><span>Backdrops · Mandaps · Sound · Lighting</span></div></footer>
+
+<script>
+const WHATSAPP="910000000000"; // replace with the real number
+/* ---------- kolam: mirrored Truchet arcs around a dot grid ---------- */
+const svg=document.getElementById("kolam");const N=8,S=400/N;
+function drawKolam(){
+  svg.classList.remove("drawn");
+  const base=[];for(let i=0;i<N/2;i++){base[i]=[];for(let j=0;j<N/2;j++)base[i][j]=Math.random()<.5?0:1}
+  let paths="",dots="",k=0;
+  for(let i=0;i<N;i++)for(let j=0;j<N;j++){
+    const a=Math.min(i,N-1-i),b=Math.min(j,N-1-j);
+    const o=base[a][b]^(i>=N/2?1:0)^(j>=N/2?1:0);
+    const x=j*S,y=i*S,h=S/2;
+    const d=o?`M${x+h} ${y}A${h} ${h} 0 0 1 ${x} ${y+h}M${x+S} ${y+h}A${h} ${h} 0 0 0 ${x+h} ${y+S}`
+             :`M${x+h} ${y}A${h} ${h} 0 0 0 ${x+S} ${y+h}M${x} ${y+h}A${h} ${h} 0 0 1 ${x+h} ${y+S}`;
+    const delay=((Math.abs(i-(N-1)/2)+Math.abs(j-(N-1)/2))*.09).toFixed(2);
+    paths+=`<path pathLength="1" d="${d}" style="transition-delay:${delay}s"/>`;
+    dots+=`<circle class="dot" cx="${x+h}" cy="${y+h}" r="3.4"/>`;
+  }
+  // outer petals at the four sides
+  const petal=(cx,cy,rot)=>`<path pathLength="1" style="transition-delay:1.1s" d="M${cx} ${cy}c-14-18-14-30 0-42c14 12 14 24 0 42z" transform="rotate(${rot} ${cx} ${cy})"/>`;
+  paths+=petal(200,-2,0)+petal(402,200,90)+petal(200,402,180)+petal(-2,200,270);
+  paths+=`<path pathLength="1" style="transition-delay:.2s;stroke:#C8321E;stroke-width:3" d="M200 176a24 24 0 1 1 0 48a24 24 0 1 1 0-48"/>`;
+  svg.innerHTML=paths+dots;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>svg.classList.add("drawn")));
+}
+drawKolam();
+document.getElementById("redraw").addEventListener("click",drawKolam);
+svg.addEventListener("pointermove",e=>{
+  const r=svg.getBoundingClientRect(),sx=(e.clientX-r.left)/r.width*440-20,sy=(e.clientY-r.top)/r.height*440-20;
+  svg.querySelectorAll(".dot").forEach(d=>{const dist=Math.hypot(d.cx.baseVal.value-sx,d.cy.baseVal.value-sy);d.setAttribute("r",dist<70?6.5:3.4);d.classList.toggle("near",dist<70)});
+});
+svg.addEventListener("pointerleave",()=>svg.querySelectorAll(".dot").forEach(d=>{d.setAttribute("r",3.4);d.classList.remove("near")}));
+
+/* ---------- ceremonies ---------- */
+const T="#E9A825",R="#F7F3E8",K="#C8321E",SD="#D9B98A";
+const CER=[
+  {t:"Engagement",d:"Nichayathartham",text:"An intimate stage for the families, the ring exchange and the first photographs together.",
+   list:[["Backdrop","Floral panel with the couple's initials"],["Seating","Low seating for both families"],["Sound","Two speakers and a handheld mic"],["Lighting","Warm wash and fairy lights"]],
+   art:`<rect x="60" y="40" width="240" height="190" rx="12" fill="none" stroke="${R}" stroke-width="3"/><text x="180" y="150" text-anchor="middle" font-family="Gloock" font-size="56" fill="${T}">A&K</text><circle cx="90" cy="70" r="14" fill="${K}"/><circle cx="270" cy="70" r="14" fill="${K}"/><rect x="40" y="230" width="280" height="14" fill="${SD}"/>`},
+  {t:"Mehendi",d:"The afternoon before",text:"Bright, relaxed and full of colour: a swing for the bride, cushions for the guests and music in the background.",
+   list:[["Backdrop","Umbrella canopy and drapes"],["Seating","Floor cushions and a decorated swing"],["Sound","Background music speakers"],["Lighting","Daylight-friendly, lanterns for evening"]],
+   art:`<path d="M60 40h240" stroke="${R}" stroke-width="4"/><path d="M110 40v120M250 40v120" stroke="${R}" stroke-width="2"/><rect x="95" y="160" width="170" height="22" rx="8" fill="${T}"/>${[80,130,180,230,280].map((x,i)=>`<path d="M${x} 40v${30+i%2*20}" stroke="${K}" stroke-width="3"/><circle cx="${x}" cy="${74+i%2*20}" r="8" fill="${i%2?T:K}"/>`).join("")}<rect x="40" y="230" width="280" height="14" fill="${SD}"/>`},
+  {t:"Sangeet",d:"The night of music",text:"A performance stage with a dance floor, a DJ console and lighting that moves with the music.",
+   list:[["Backdrop","LED wall or neon panels"],["Stage","Raised platform with a dance floor"],["Sound","DJ setup with subwoofers, wireless mics"],["Lighting","Moving heads, haze and colour washes"]],
+   art:`${[0,1,2,3,4,5].map(i=>`<polygon points="${70+i*44},20 ${78+i*44},20 ${110+i*44},220 ${40+i*44},220" fill="${i%2?T:K}" opacity=".35"/>`).join("")}<rect x="40" y="200" width="280" height="44" fill="${R}"/>${[0,1,2,3,4,5,6].map(i=>`<rect x="${44+i*40}" y="204" width="36" height="36" fill="${i%2?T:SD}"/>`).join("")}`},
+  {t:"Muhurtham",d:"The wedding",text:"The mandap is the centre of the day. We build it so the rituals are visible and audible from every seat.",
+   list:[["Mandap","Temple, floral or contemporary style"],["Backdrop","Flower strings behind the couple"],["Sound","Clip-on mic for the priest, delay speakers"],["Lighting","Soft front light for photographs"]],
+   art:`<path d="M80 230V80M280 230V80" stroke="${SD}" stroke-width="16"/><path d="M60 80h240l-26-36H86z" fill="${T}"/><path d="M110 44 180 10l70 34z" fill="${K}"/>${[100,130,160,190,220,250].map(x=>`<path d="M${x} 80v${60+Math.abs(x-175)/3}" stroke="${R}" stroke-width="2" stroke-dasharray="2 6"/>`).join("")}<path d="M150 200l30-30 30 30z" fill="${K}"/><rect x="40" y="230" width="280" height="14" fill="${SD}"/>`},
+  {t:"Reception",d:"The evening after",text:"The stage your guests line up at. A grand backdrop, couple seating and sound for speeches, music and dinner.",
+   list:[["Backdrop","Floral wall, drapes or LED"],["Stage","Couple sofa and photo-friendly steps"],["Sound","Speakers for dinner music and toasts"],["Lighting","Spotlights, uplights and a warm hall wash"]],
+   art:`<rect x="50" y="30" width="260" height="170" fill="${K}"/>${Array.from({length:26},(_,i)=>`<circle cx="${60+(i%13)*20}" cy="${i<13?40:190}" r="10" fill="${i%3?T:R}"/>`).join("")}<rect x="125" y="140" width="110" height="50" rx="14" fill="${R}"/><rect x="40" y="200" width="280" height="44" fill="${SD}"/><path d="M40 244h280" stroke="${T}" stroke-width="3"/>`}
+];
+const tl=document.getElementById("tl");let cur=3;
+CER.forEach((c,i)=>{const b=document.createElement("button");b.className="tl";b.setAttribute("role","tab");b.innerHTML=`<span class="pip">${i+1}</span><span class="t">${c.t}</span><span class="d">${c.d}</span>`;b.addEventListener("click",()=>show(i));tl.appendChild(b)});
+tl.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const n=(cur+(e.key==="ArrowRight"?1:-1)+CER.length)%CER.length;show(n);tl.children[n].focus()}});
+function show(i){cur=i;const c=CER[i];
+  [...tl.children].forEach((b,j)=>{b.setAttribute("aria-selected",String(j===i));b.tabIndex=j===i?0:-1});
+  document.getElementById("art").innerHTML=`<svg viewBox="0 0 360 260" aria-hidden="true">${c.art}</svg>`;
+  document.getElementById("pTitle").textContent=c.t;document.getElementById("pText").textContent=c.text;
+  document.getElementById("pList").innerHTML=c.list.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("");
+}
+show(cur);
+
+/* floral canopy flowers */
+let fl="";for(let i=0;i<60;i++){const a=Math.PI*(i/59),r=110+Math.random()*16;fl+=`<circle cx="${150-Math.cos(a)*r}" cy="${160-Math.sin(a)*r}" r="${7+Math.random()*7}" fill="${["#E9A825","#F7F3E8","#C8321E"][i%3]}"/>`}
+document.getElementById("fl").innerHTML=fl;
+/* wave */
+document.getElementById("wave").innerHTML=Array.from({length:32},(_,i)=>`<i style="height:${20+Math.abs(Math.sin(i*.45))*80}%;animation-delay:${(i*.05).toFixed(2)}s"></i>`).join("");
+/* date form */
+document.getElementById("dateForm").addEventListener("submit",e=>{e.preventDefault();
+  const msg=`Hi JR Events, is ${document.getElementById("d").value} available? Venue: ${document.getElementById("v").value}.`;
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,"_blank","noopener")});
+</script>
+</body>
+</html>

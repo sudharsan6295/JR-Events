@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JR Events · Plan your event in a minute</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF0F3; --tile:#FFFFFF; --ink:#0F1222; --soft:#6A6F85; --indigo:#3D3BF3; --coral:#FF7A59; --mint:#BFF0D4; --line:#E2E5EC;
+  --display:"Instrument Serif",Georgia,serif; --body:"Geist",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+.wrap{width:min(1320px,95vw);margin-inline:auto}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+.logo{font-weight:700;font-size:1.1rem;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:22px;height:22px;border-radius:7px;background:var(--indigo);display:grid;place-items:center;color:#fff;font-style:normal;font-size:.72rem}
+nav{display:flex;gap:4px;background:var(--tile);padding:5px;border-radius:12px}
+nav a{text-decoration:none;padding:7px 14px;border-radius:8px;font-weight:500;color:var(--soft)}
+nav a:hover{background:var(--bg);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;background:var(--ink);color:#fff;font:600 .9rem var(--body);text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:var(--indigo)}
+
+.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(120px,auto);gap:12px;padding:8px 0 40px}
+.tile{background:var(--tile);border-radius:22px;padding:24px;position:relative;overflow:hidden}
+.label{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.t-hero{grid-column:span 7;grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;background:var(--ink);color:#fff;padding:36px}
+.t-hero h1{font-family:var(--display);font-weight:400;font-size:clamp(2.8rem,5.4vw,5.2rem);line-height:.95;letter-spacing:-.01em}
+.t-hero h1 em{color:#9d9cff}
+.t-hero p{color:#b9bdd0;max-width:44ch;margin-top:18px;font-size:1rem}
+.t-hero .row{display:flex;gap:10px;align-items:center;margin-top:28px;flex-wrap:wrap}
+.t-hero .btn{background:#fff;color:var(--ink)}.t-hero .btn:hover{background:var(--coral)}
+.pill{display:inline-flex;gap:8px;align-items:center;font-size:.85rem;color:#b9bdd0}
+.pill b{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px #4ade8033}
+
+.t-plan{grid-column:span 5;grid-row:span 4;display:flex;flex-direction:column;gap:18px}
+.t-plan h2{font-family:var(--display);font-weight:400;font-size:2rem;line-height:1}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg);border-radius:12px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;padding:9px 4px;border-radius:9px;font:600 .82rem var(--body);cursor:pointer;color:var(--soft)}
+.seg button[aria-pressed="true"]{background:var(--tile);color:var(--ink);box-shadow:0 1px 3px #0001}
+.seg.two{grid-template-columns:1fr 1fr}
+.ctl label{display:flex;justify-content:space-between;font-weight:600;margin-bottom:8px;font-size:.88rem}
+.ctl label output{color:var(--indigo)}
+input[type=range]{width:100%;accent-color:var(--indigo)}
+.plan-out{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.kv{background:var(--bg);border-radius:12px;padding:12px}
+.kv span{display:block;font-size:.72rem;color:var(--soft);font-weight:500}
+.kv strong{font-size:1.25rem;font-weight:700;letter-spacing:-.02em}
+.floor{background:#F6F7FA;border-radius:14px;border:1px dashed #cdd2de}
+.floor svg{width:100%;display:block}
+.floor svg *{transition:all .35s}
+
+.t-cal{grid-column:span 4;grid-row:span 3}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin:8px 0 12px}
+.cal-head strong{font-family:var(--display);font-size:1.6rem;font-weight:400}
+.cal-head button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--tile);cursor:pointer}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:.82rem}
+.cal .dow{color:var(--soft);font-size:.7rem;font-weight:600;padding:4px 0}
+.cal button{aspect-ratio:1;border:0;border-radius:9px;background:var(--bg);font:500 .85rem var(--body);cursor:pointer;color:var(--ink)}
+.cal button.booked{background:transparent;color:#b4b8c6;text-decoration:line-through;cursor:not-allowed}
+.cal button.few{background:#FFE6DE}
+.cal button[aria-pressed="true"]{background:var(--indigo);color:#fff}
+.legend{display:flex;gap:14px;font-size:.75rem;color:var(--soft);margin-top:12px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.t-cal .btn{width:100%;justify-content:center;margin-top:14px}
+
+.t-svc{grid-column:span 3;grid-row:span 3;background:var(--mint)}
+.t-svc ul{list-style:none;display:grid;gap:4px;margin-top:14px}
+.t-svc li button{width:100%;display:flex;justify-content:space-between;align-items:center;border:0;background:#ffffff88;border-radius:10px;padding:11px 12px;font:600 .9rem var(--body);cursor:pointer;text-align:left}
+.t-svc li button::after{content:"+";width:22px;height:22px;border-radius:6px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:.9rem}
+.t-svc li button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.t-svc li button[aria-pressed="true"]::after{content:"✓";background:var(--mint);color:var(--ink)}
+.t-svc p{font-size:.82rem;margin-top:12px;color:#2b4a3a}
+
+.t-steps{grid-column:span 7;grid-row:span 1;display:grid;grid-template-columns:auto repeat(4,1fr);gap:18px;align-items:center}
+.t-steps .s{border-left:1px solid var(--line);padding-left:16px}
+.t-steps .s b{font-family:var(--display);font-size:1.6rem;font-weight:400;color:var(--indigo);display:block;line-height:1}
+.t-steps .s span{font-size:.86rem;color:var(--soft)}
+
+.t-wa{grid-column:span 5;grid-row:span 1;background:var(--coral);color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:16px;text-decoration:none;transition:transform .2s}
+.t-wa:hover{transform:scale(.99)}
+.t-wa strong{font-family:var(--display);font-weight:400;font-size:2rem;line-height:1}
+.t-wa .arrow{width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:1.3rem;flex:none}
+
+.t-backdrops{grid-column:span 12;display:grid;grid-template-columns:240px 1fr;gap:24px;align-items:center}
+.t-backdrops h2{font-family:var(--display);font-weight:400;font-size:2rem;line-height:1}
+.strip{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.bd{border-radius:14px;aspect-ratio:4/3;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:10px;font-size:.82rem;font-weight:600;color:#fff}
+.bd span{background:#0F1222aa;padding:4px 9px;border-radius:7px;position:relative}
+.bd svg{position:absolute;inset:0;width:100%;height:100%}
+footer{padding:10px 0 30px;color:var(--soft);font-size:.82rem}
+footer .wrap{display:flex;justify-content:space-between}
+
+@media (max-width:1080px){
+  .t-hero,.t-plan,.t-cal,.t-svc,.t-steps,.t-wa,.t-backdrops{grid-column:span 12;grid-row:auto}
+  .t-steps{grid-template-columns:1fr 1fr}.t-backdrops{grid-template-columns:1fr}.strip{grid-template-columns:repeat(2,1fr)}nav{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#"><i>JR</i>JR Events</a>
+  <nav><a href="#plan">Planner</a><a href="#dates">Dates</a><a href="#backdrops">Backdrops</a></nav>
+  <a class="btn" href="#plan">Start planning</a>
+</div></header>
+
+<main class="wrap bento">
+  <div class="tile t-hero">
+    <span class="label" style="color:#8a8fa8">Weddings · Receptions · Corporate · Birthdays</span>
+    <div>
+      <h1>Plan your event in a minute. <em>We'll handle the next three months.</em></h1>
+      <p>Backdrops, stage, sound and lighting from one team. Set your guest count on the right and see the stage, speakers and crew we'd bring.</p>
+      <div class="row"><a class="btn" href="#dates">Check a date</a><span class="pill"><b></b>Planners reply within a day</span></div>
+    </div>
+  </div>
+
+  <div class="tile t-plan" id="plan">
+    <div><span class="label">Planner</span><h2>Your setup, sized for your guests</h2></div>
+    <div class="seg" data-k="type" role="group" aria-label="Event type">
+      <button aria-pressed="true" data-v="wedding">Wedding</button><button aria-pressed="false" data-v="reception">Reception</button><button aria-pressed="false" data-v="corporate">Corporate</button><button aria-pressed="false" data-v="birthday">Birthday</button>
+    </div>
+    <div class="ctl"><label for="guests">Guests <output id="gOut">350</output></label><input type="range" id="guests" min="30" max="2000" step="10" value="350"></div>
+    <div class="seg two" data-k="venue" role="group" aria-label="Venue">
+      <button aria-pressed="true" data-v="indoor">Indoor hall</button><button aria-pressed="false" data-v="outdoor">Outdoor lawn</button>
+    </div>
+    <div class="floor"><svg id="floor" viewBox="0 0 420 250" role="img" aria-label="Floor plan of the hall with the stage and guest tables"></svg></div>
+    <div class="plan-out" id="out" aria-live="polite"></div>
+  </div>
+
+  <div class="tile t-cal" id="dates">
+    <span class="label">Availability</span>
+    <div class="cal-head"><button id="prevM" aria-label="Previous month">‹</button><strong id="mName"></strong><button id="nextM" aria-label="Next month">›</button></div>
+    <div class="cal" id="cal"></div>
+    <div class="legend"><span><i style="background:var(--bg)"></i>Open</span><span><i style="background:#FFE6DE"></i>One slot left</span><span><i style="border:1px solid #ccc"></i>Booked</span></div>
+    <a class="btn" id="dateBtn" target="_blank" rel="noopener">Pick a date to ask about it</a>
+  </div>
+
+  <div class="tile t-svc">
+    <span class="label" style="color:#2b4a3a">Add to your quote</span>
+    <ul id="svc">
+      <li><button aria-pressed="true">Backdrop</button></li><li><button aria-pressed="true">Sound</button></li><li><button aria-pressed="true">Lighting</button></li>
+      <li><button aria-pressed="false">LED screen</button></li><li><button aria-pressed="false">Entrance arch</button></li><li><button aria-pressed="false">Photo booth</button></li><li><button aria-pressed="false">DJ</button></li>
+    </ul>
+    <p>These go into the message when you ask about a date.</p>
+  </div>
+
+  <div class="tile t-steps">
+    <span class="label">How it works</span>
+    <div class="s"><b>Call</b><span>Tell us the date, venue and guests</span></div>
+    <div class="s"><b>Visit</b><span>We measure the hall and check power</span></div>
+    <div class="s"><b>Design</b><span>You approve a drawing and a quote</span></div>
+    <div class="s"><b>Build</b><span>We set up, run the show, and clear out</span></div>
+  </div>
+
+  <a class="tile t-wa" id="wa" target="_blank" rel="noopener"><div><span class="label" style="color:#5a2a1c">Rather talk?</span><br><strong>Message a planner on WhatsApp</strong></div><span class="arrow" aria-hidden="true">→</span></a>
+
+  <div class="tile t-backdrops" id="backdrops">
+    <div><span class="label">Backdrop styles</span><h2>Five looks we build most</h2></div>
+    <div class="strip" id="strip"></div>
+  </div>
+</main>
+<footer><div class="wrap"><span>© JR Events</span><span>Availability shown is sample data</span></div></footer>
+
+<script>
+const WHATSAPP="910000000000"; // replace with the real number
+const S={type:"wedding",guests:350,venue:"indoor",date:null};
+function rig(){
+  const g=S.guests,out=S.venue==="outdoor"?1.4:1;
+  const stageW=g<120?16:g<300?24:g<700?32:g<1200?40:48;
+  const speakers=Math.max(2,Math.ceil(g*out/130/2)*2);
+  const subs=S.type==="corporate"?Math.ceil(g/600):Math.max(1,Math.ceil(g*out/300));
+  const mics=S.type==="corporate"?4+Math.ceil(g/400):2+Math.ceil(g/700);
+  const lights=Math.min(40,6+Math.round(g/60));
+  const crew=3+Math.ceil(g/180);
+  const setup=Math.round(3+stageW/8+(S.type==="corporate"?2:0));
+  return {stageW,depth:Math.round(stageW/2),speakers,subs,mics,lights,crew,setup,backdrop:`${stageW-4}×${stageW<30?10:14} ft`};
+}
+function render(){
+  const r=rig();
+  document.getElementById("out").innerHTML=[
+    ["Stage",`${r.stageW}×${r.depth} ft`],["Backdrop",r.backdrop],["Speakers",`${r.speakers} + ${r.subs} sub`],
+    ["Wireless mics",r.mics],["Lights",r.lights],["Crew · setup",`${r.crew} · ${r.setup} h`]
+  ].map(([k,v])=>`<div class="kv"><span>${k}</span><strong>${v}</strong></div>`).join("");
+  // floor plan
+  const W=420,H=250,pad=14,sw=Math.min(300,r.stageW*5.2),sx=(W-sw)/2;
+  const tables=Math.ceil(S.guests/(S.type==="corporate"?8:10));
+  const area={x:pad+10,y:pad+r.depth*2.2+30,w:W-2*pad-20,h:H-(pad+r.depth*2.2+30)-pad};
+  const cols=Math.ceil(Math.sqrt(tables*area.w/area.h)),rows=Math.ceil(tables/cols);
+  const cw=area.w/cols,ch=area.h/rows,tr=Math.max(2,Math.min(10,Math.min(cw,ch)*.34));
+  let t="";for(let i=0;i<tables;i++){const c=i%cols,rw=Math.floor(i/cols);t+=`<circle cx="${(area.x+cw*(c+.5)).toFixed(1)}" cy="${(area.y+ch*(rw+.5)).toFixed(1)}" r="${tr.toFixed(1)}" fill="${S.type==="corporate"?"#9d9cff":"#FF7A59"}" opacity=".75"/>`}
+  const sp=[];for(let i=0;i<r.speakers/2;i++){sp.push(`<rect x="${sx-16-i*12}" y="${pad+6+i*14}" width="9" height="11" rx="2" fill="#0F1222"/><rect x="${sx+sw+7+i*12}" y="${pad+6+i*14}" width="9" height="11" rx="2" fill="#0F1222"/>`)}
+  document.getElementById("floor").innerHTML=`
+   <rect x="${pad}" y="${pad}" width="${W-2*pad}" height="${H-2*pad}" rx="8" fill="none" stroke="#cdd2de"/>
+   <rect x="${sx}" y="${pad}" width="${sw}" height="${r.depth*2.2}" rx="4" fill="#3D3BF3"/>
+   <rect x="${sx+8}" y="${pad}" width="${sw-16}" height="5" fill="#FF7A59"/>
+   <text x="${W/2}" y="${pad+r.depth*1.1+4}" text-anchor="middle" font-family="Geist" font-size="11" font-weight="600" fill="#fff">STAGE ${r.stageW} FT</text>
+   ${sp.join("")}${t}
+   <text x="${W-pad-6}" y="${H-pad-6}" text-anchor="end" font-family="Geist" font-size="10" fill="#6A6F85">${tables} tables · ${S.guests} guests</text>`;
+  updateLinks();
+}
+document.querySelectorAll(".seg").forEach(s=>s.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S[s.dataset.k]=b.dataset.v;s.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));render()}));
+const gi=document.getElementById("guests");gi.addEventListener("input",()=>{S.guests=+gi.value;document.getElementById("gOut").textContent=gi.value;render()});
+document.getElementById("svc").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));updateLinks()});
+
+/* calendar (sample data: weekends busier) */
+let view=new Date();view.setDate(1);
+function seeded(n){let x=Math.sin(n)*10000;return x-Math.floor(x)}
+function renderCal(){
+  const y=view.getFullYear(),m=view.getMonth();
+  document.getElementById("mName").textContent=view.toLocaleString("en-IN",{month:"long",year:"numeric"});
+  const first=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate(),today=new Date();today.setHours(0,0,0,0);
+  let h=["M","T","W","T","F","S","S"].map(d=>`<span class="dow">${d}</span>`).join("")+"<span></span>".repeat(first);
+  for(let d=1;d<=days;d++){
+    const dt=new Date(y,m,d),wk=dt.getDay()%6===0,r=seeded(y*400+m*31+d),past=dt<today;
+    const cls=past||r<(wk?.55:.15)?"booked":r<(wk?.75:.25)?"few":"";
+    const iso=`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+    h+=`<button class="${cls}" data-d="${iso}" ${cls==="booked"?'disabled aria-label="'+d+' booked"':'aria-pressed="'+(S.date===iso)+'"'}>${d}</button>`;
+  }
+  document.getElementById("cal").innerHTML=h;
+}
+document.getElementById("cal").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;S.date=b.dataset.d;renderCal();updateLinks()});
+document.getElementById("prevM").onclick=()=>{view.setMonth(view.getMonth()-1);renderCal()};
+document.getElementById("nextM").onclick=()=>{view.setMonth(view.getMonth()+1);renderCal()};
+
+function updateLinks(){
+  const svcs=[...document.querySelectorAll("#svc [aria-pressed=true]")].map(b=>b.textContent).join(", ");
+  const r=rig();
+  const nice=S.date?new Date(S.date).toLocaleDateString("en-IN",{day:"numeric",month:"short"}):null;
+  const msg=`Hi JR Events, planning a ${S.type} for ${S.guests} guests (${S.venue})${nice?` on ${nice}`:""}. Interested in: ${svcs}. Your planner suggested a ${r.stageW} ft stage.`;
+  const url=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+  const db=document.getElementById("dateBtn");db.href=url;db.textContent=nice?`Ask about ${nice}`:"Pick a date to ask about it";
+  document.getElementById("wa").href=url;
+}
+
+/* backdrop strip */
+const BD=[
+  ["Floral wall","#E8B4B8",()=>Array.from({length:70},(_,i)=>`<circle cx="${(i%10)*34+12}" cy="${Math.floor(i/10)*34+12}" r="15" fill="${["#FF7A59","#fff","#F7A8B8"][i%3]}"/>`).join("")],
+  ["LED wall","#0F1222",()=>Array.from({length:48},(_,i)=>`<rect x="${(i%8)*40+4}" y="${Math.floor(i/8)*40+4}" width="36" height="36" fill="#3D3BF3" opacity="${.25+((i*7)%5)*.15}"/>`).join("")],
+  ["Drapes","#5B2A3A",()=>Array.from({length:8},(_,i)=>`<rect x="${i*40}" width="40" height="240" fill="${i%2?"#7A3A50":"#5B2A3A"}"/><path d="M${i*40} 0Q${i*40+20} 50 ${i*40+40} 0" fill="#F3E2C0"/>`).join("")],
+  ["Neon & panels","#1C1440",()=>`<rect x="40" y="60" width="80" height="180" rx="40" fill="#2B2160"/><rect x="200" y="60" width="80" height="180" rx="40" fill="#2B2160"/><circle cx="160" cy="110" r="50" fill="none" stroke="#FF5FD2" stroke-width="5"/>`],
+  ["Mandap","#1F4A2C",()=>`<rect x="50" y="70" width="18" height="170" fill="#E9A825"/><rect x="252" y="70" width="18" height="170" fill="#E9A825"/><path d="M30 70h260l-30-40H60z" fill="#C8321E"/>`]
+];
+document.getElementById("strip").innerHTML=BD.map(([n,bg,a])=>`<div class="bd" style="background:${bg}"><svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${a()}</svg><span>${n}</span></div>`).join("");
+
+renderCal();render();
+</script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JR Events · Corporate event production</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --haze:#0E1630; --truss:#1E2A4D; --line:#2C3A63; --tungsten:#FFB86B; --beam:#F5F1E8; --signal:#5B8CFF; --mute:#8E9AC0;
+  --display:"Unbounded",system-ui,sans-serif; --body:"Manrope",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--haze);color:var(--beam);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--tungsten);outline-offset:3px}
+.wrap{width:min(1240px,92vw);margin-inline:auto}
+
+header{position:absolute;inset:0 0 auto;z-index:5}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:80px}
+.logo{font-family:var(--display);font-weight:800;font-size:1.05rem;letter-spacing:.02em;text-decoration:none}
+.logo b{color:var(--tungsten)}
+nav{display:flex;gap:28px;font-size:.92rem;color:var(--mute)}nav a{text-decoration:none}nav a:hover{color:var(--beam)}
+.btn{display:inline-flex;gap:10px;align-items:center;padding:13px 22px;border-radius:10px;background:var(--tungsten);color:var(--haze);font:700 .9rem var(--body);text-decoration:none;border:0;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.out{background:transparent;color:var(--beam);border:1px solid var(--line)}
+
+/* hero: spotlight reveal */
+.hero{position:relative;height:100vh;min-height:640px;overflow:hidden;cursor:none}
+.truss{position:absolute;top:84px;left:0;right:0;height:34px;opacity:.9}
+.fixtures{position:absolute;top:110px;left:0;right:0;display:flex;justify-content:space-around;padding:0 10%}
+.fixtures i{width:26px;height:34px;background:linear-gradient(#3a4670,#1a2340);border-radius:4px 4px 12px 12px;position:relative}
+.fixtures i::after{content:"";position:absolute;bottom:-3px;left:5px;right:5px;height:6px;border-radius:50%;background:var(--tungsten);box-shadow:0 0 14px var(--tungsten)}
+.headline{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 6vw}
+.headline h1{font-family:var(--display);font-weight:800;font-size:clamp(2.8rem,8.4vw,8.4rem);line-height:.95;letter-spacing:-.04em;text-transform:uppercase}
+.headline p{max-width:46ch;font-size:1.1rem;margin-top:26px}
+.dark h1{color:#18223f}.dark p{color:#2a3660}
+.lit{-webkit-mask:radial-gradient(circle var(--r,230px) at var(--mx,50%) var(--my,50%),#000 0 55%,transparent 100%);mask:radial-gradient(circle var(--r,230px) at var(--mx,50%) var(--my,50%),#000 0 55%,transparent 100%)}
+.lit h1{color:var(--beam);text-shadow:0 0 40px #ffb86b55}.lit h1 em{font-style:normal;color:var(--tungsten)}.lit p{color:var(--beam)}
+.glow{position:absolute;inset:0;background:radial-gradient(circle calc(var(--r,230px)*1.4) at var(--mx,50%) var(--my,50%),#ffb86b1f,transparent 70%);pointer-events:none}
+.hero-foot{position:absolute;bottom:34px;left:6vw;right:6vw;display:flex;justify-content:space-between;align-items:end;gap:20px;z-index:3;cursor:auto}
+.hero-foot .hint{color:var(--mute);font-size:.85rem}
+.hero .actions{display:flex;gap:12px}
+
+/* run of show */
+section{padding:110px 0;border-top:1px solid var(--line)}
+.eyebrow{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--tungsten);font-weight:700}
+h2{font-family:var(--display);font-weight:600;font-size:clamp(1.8rem,3.6vw,3rem);line-height:1.08;letter-spacing:-.03em;margin-top:12px;max-width:20ch}
+.ros{display:grid;grid-template-columns:1.35fr 1fr;gap:40px;margin-top:46px;align-items:start}
+.preview{background:#070c1c;border:1px solid var(--line);border-radius:18px;overflow:hidden;aspect-ratio:16/10}
+.preview svg{width:100%;height:100%;display:block}
+.preview svg *{transition:fill .6s,opacity .6s,transform .6s}
+.cues{background:var(--truss);border-radius:18px;padding:26px;border:1px solid var(--line)}
+.cue-time{font-family:var(--display);font-size:2.6rem;font-weight:800;letter-spacing:-.03em;line-height:1}
+.cue-name{font-size:1.1rem;font-weight:700;margin:6px 0 20px;color:var(--tungsten)}
+.cue-row{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:13px 0;border-top:1px solid var(--line);font-size:.95rem}
+.cue-row span{color:var(--mute);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding-top:2px}
+.scrub{grid-column:1/-1;margin-top:8px}
+.scrub input{width:100%;accent-color:var(--tungsten)}
+.marks{display:flex;justify-content:space-between;margin-top:8px}
+.marks button{background:none;border:0;color:var(--mute);font:600 .8rem var(--body);cursor:pointer;padding:6px 4px;text-align:center}
+.marks button[aria-current="true"]{color:var(--tungsten)}
+.marks small{display:block;font-weight:500;font-size:.72rem}
+
+/* capabilities */
+.caps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:46px}
+.cap{background:var(--haze);padding:34px;position:relative;overflow:hidden;min-height:230px}
+.cap::before{content:"";position:absolute;left:50%;top:-40%;width:160%;height:160%;transform:translateX(-50%);background:conic-gradient(from 168deg at 50% 0,transparent,#ffb86b22 12deg,transparent 24deg);opacity:0;transition:opacity .4s}
+.cap:hover::before{opacity:1}
+.cap h3{font-family:var(--display);font-weight:600;font-size:1.15rem;margin:18px 0 8px;position:relative}
+.cap p{color:var(--mute);position:relative;font-size:.95rem}
+.cap svg{width:36px;height:36px;position:relative}
+
+/* brief */
+.brief{display:grid;grid-template-columns:1fr 1.2fr;gap:60px}
+.brief form{display:grid;gap:22px}
+.field>span{display:block;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:700;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--beam);padding:10px 16px;border-radius:10px;font:600 .9rem var(--body);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--beam);color:var(--haze);border-color:var(--beam)}
+.brief input,.brief textarea{width:100%;background:var(--truss);border:1px solid var(--line);border-radius:10px;color:var(--beam);padding:13px 14px;font:500 1rem var(--body)}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media (max-width:920px){.ros,.brief{grid-template-columns:1fr}.caps{grid-template-columns:1fr}nav{display:none}.hero{cursor:auto}.hero-foot{flex-direction:column;align-items:flex-start}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.lit{-webkit-mask:none;mask:none}.dark,.glow{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#">JR<b>/</b>EVENTS</a>
+  <nav><a href="#show">Run of show</a><a href="#caps">Production</a><a href="#brief">Brief us</a></nav>
+  <a class="btn out" href="#brief">Request a proposal</a>
+</div></header>
+
+<div class="hero" id="hero">
+  <svg class="truss" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true"><g stroke="#2C3A63" stroke-width="2" fill="none"><path d="M0 2H1200M0 32H1200"/><path id="tz"/></g></svg>
+  <div class="fixtures" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="headline dark" aria-hidden="true"><h1>Launches.<br>Conferences.<br>Award nights.</h1><p>Corporate event production: stage, LED screens, sound and lighting, run by one crew from load-in to load-out.</p></div>
+  <div class="headline lit" id="lit"><h1>Launches.<br>Conferences.<br><em>Award nights.</em></h1><p>Corporate event production: stage, LED screens, sound and lighting, run by one crew from load-in to load-out.</p></div>
+  <div class="glow" id="glow"></div>
+  <div class="hero-foot"><span class="hint">Move the spotlight with your cursor.</span><div class="actions"><a class="btn" href="#show">See a run of show</a></div></div>
+</div>
+
+<section id="show"><div class="wrap">
+  <div class="eyebrow">Run of show</div>
+  <h2>One evening, cue by cue.</h2>
+  <p style="color:var(--mute);max-width:56ch;margin-top:14px">Every corporate event we run has a cue sheet: what the lights, sound and screen do at each moment. Drag through a typical awards night to see it.</p>
+  <div class="ros">
+    <div class="preview" id="preview"></div>
+    <div class="cues" aria-live="polite">
+      <div class="cue-time" id="cTime"></div><div class="cue-name" id="cName"></div>
+      <div class="cue-row"><span>Light</span><div id="cLight"></div></div>
+      <div class="cue-row"><span>Sound</span><div id="cSound"></div></div>
+      <div class="cue-row"><span>Screen</span><div id="cScreen"></div></div>
+    </div>
+    <div class="scrub"><label for="scrub" class="eyebrow" style="display:block;margin-bottom:10px">Scrub the evening</label><input type="range" id="scrub" min="0" max="5" step="1" value="2"><div class="marks" id="marks"></div></div>
+  </div>
+</div></section>
+
+<section id="caps"><div class="wrap">
+  <div class="eyebrow">Production</div>
+  <h2>Everything the room sees and hears.</h2>
+  <div class="caps">
+    <div class="cap"><svg viewBox="0 0 36 36" fill="none" stroke="#FFB86B" stroke-width="2"><rect x="3" y="6" width="30" height="18" rx="2"/><path d="M12 30h12M18 24v6"/></svg><h3>LED screens</h3><p>Main screens, side screens and confidence monitors for speakers.</p></div>
+    <div class="cap"><svg viewBox="0 0 36 36" fill="none" stroke="#FFB86B" stroke-width="2"><rect x="10" y="3" width="16" height="30" rx="3"/><circle cx="18" cy="22" r="5"/></svg><h3>Sound</h3><p>Line arrays, podium and lapel mics, playback and a live engineer.</p></div>
+    <div class="cap"><svg viewBox="0 0 36 36" fill="none" stroke="#FFB86B" stroke-width="2"><path d="M13 3h10l-2 9h-6z"/><path d="M15 12 7 33M21 12l8 21"/></svg><h3>Lighting</h3><p>Moving heads, stage wash, audience light for cameras and brand colours.</p></div>
+    <div class="cap"><svg viewBox="0 0 36 36" fill="none" stroke="#FFB86B" stroke-width="2"><path d="M3 26h30v6H3zM8 26V14h20v12"/></svg><h3>Stage &amp; backdrop</h3><p>Branded stage sets, podiums, award plinths and photo walls.</p></div>
+    <div class="cap"><svg viewBox="0 0 36 36" fill="none" stroke="#FFB86B" stroke-width="2"><circle cx="18" cy="18" r="6"/><path d="M6 6a17 17 0 0 0 0 24M30 6a17 17 0 0 1 0 24"/></svg><h3>Streaming &amp; recording</h3><p>Multi-camera recording and a live feed for remote teams.</p></div>
+    <div class="cap"><svg viewBox="0 0 36 36" fill="none" stroke="#FFB86B" stroke-width="2"><circle cx="18" cy="10" r="5"/><path d="M8 32a10 10 0 0 1 20 0"/></svg><h3>Show caller</h3><p>One person calls every cue, so speakers and awards run on time.</p></div>
+  </div>
+</div></section>
+
+<section id="brief"><div class="wrap brief">
+  <div><div class="eyebrow">Brief us</div><h2>Send the basics. We'll send a production plan.</h2><p style="color:var(--mute);margin-top:16px;max-width:40ch">A rough brief is enough. We'll reply with a stage layout, kit list and quote, usually within two working days.</p></div>
+  <form id="form">
+    <div class="field"><span>Event type</span><div class="chips" data-k="type" data-single>
+      <button type="button" class="chip" aria-pressed="true">Conference</button><button type="button" class="chip" aria-pressed="false">Product launch</button><button type="button" class="chip" aria-pressed="false">Awards night</button><button type="button" class="chip" aria-pressed="false">Annual day</button><button type="button" class="chip" aria-pressed="false">Dealer meet</button></div></div>
+    <div class="field"><span>Guests</span><div class="chips" data-k="size" data-single>
+      <button type="button" class="chip" aria-pressed="false">Under 100</button><button type="button" class="chip" aria-pressed="true">100–500</button><button type="button" class="chip" aria-pressed="false">500–1500</button><button type="button" class="chip" aria-pressed="false">1500+</button></div></div>
+    <div class="field"><span>We need</span><div class="chips" data-k="needs">
+      <button type="button" class="chip" aria-pressed="true">Sound</button><button type="button" class="chip" aria-pressed="true">Lighting</button><button type="button" class="chip" aria-pressed="false">LED screen</button><button type="button" class="chip" aria-pressed="false">Stage &amp; backdrop</button><button type="button" class="chip" aria-pressed="false">Streaming</button></div></div>
+    <label class="field"><span>Date and venue</span><input id="dv" placeholder="e.g. 14 March, hotel ballroom"></label>
+    <div><button class="btn" type="submit">Email this brief</button></div>
+  </form>
+</div></section>
+<footer><div class="wrap"><span>© JR Events</span><span>Corporate events · Weddings · Receptions</span></div></footer>
+
+<script>
+const EMAIL="hello@example.com"; // replace with the real address
+/* truss zigzag */
+let z="";for(let x=0;x<1200;x+=30)z+=`M${x} 2L${x+15} 32L${x+30} 2`;document.getElementById("tz").setAttribute("d",z);
+
+/* spotlight */
+const hero=document.getElementById("hero");let tx=.5,ty=.5,cx=.5,cy=.5,idle=true,idleT=0;
+hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=(e.clientY-r.top)/r.height;idle=false;clearTimeout(idleT);idleT=setTimeout(()=>idle=true,2500)});
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function loop(t){
+  if(idle){tx=.35+Math.sin(t/2200)*.25;ty=.5+Math.sin(t/1500)*.18}
+  cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;
+  hero.style.setProperty("--mx",(cx*100).toFixed(2)+"%");hero.style.setProperty("--my",(cy*100).toFixed(2)+"%");
+  hero.style.setProperty("--r",Math.max(200,innerWidth*.2)+"px");
+  if(!reduce)requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+/* run of show */
+const CUES=[
+  {t:"18:00",n:"Doors open",light:"House lights warm at 60%. Stage dark except the logo wash.",sound:"Walk-in playlist at background level.",screen:"Welcome slide with event name.",house:.6,beams:[0,0,0,0],beamCol:"#FFB86B",spot:0,scr:"WELCOME",scrCol:"#1E2A4D"},
+  {t:"18:30",n:"Welcome by the host",light:"House down to 30%. Even white wash across the stage.",sound:"Host on lapel mic. Music fades out.",screen:"Company logo, slow loop.",house:.3,beams:[.4,0,0,.4],beamCol:"#F5F1E8",spot:0,scr:"ANNUAL SUMMIT",scrCol:"#2C3A63"},
+  {t:"18:45",n:"CEO keynote",light:"House at 10%. Tight spot on the podium for cameras.",sound:"Podium mic, recording feed to the stream.",screen:"Presenter slides, confidence monitor on.",house:.1,beams:[0,0,0,0],beamCol:"#F5F1E8",spot:1,scr:"FY27 · GROWTH",scrCol:"#5B8CFF"},
+  {t:"19:30",n:"Awards",light:"Gold beams sweep on each name. Spot follows the winner.",sound:"Stinger on every announcement. Handheld mic for winners.",screen:"Nominee cards, then winner reveal.",house:.15,beams:[1,1,1,1],beamCol:"#FFB86B",spot:1,scr:"AND THE AWARD GOES TO",scrCol:"#B8862E"},
+  {t:"20:30",n:"Dinner",light:"House back to 50%, warm. Stage on a soft glow.",sound:"Jazz playlist, low, so tables can talk.",screen:"Sponsor and photo loop.",house:.5,beams:[0,.3,.3,0],beamCol:"#FFB86B",spot:0,scr:"THANK YOU",scrCol:"#1E2A4D"},
+  {t:"21:30",n:"After-party",light:"Moving heads in brand colours, haze on.",sound:"DJ takes over. Subwoofers on.",screen:"Music-reactive visuals.",house:.05,beams:[1,1,1,1],beamCol:"#B05BFF",spot:0,scr:"♪ ♪ ♪",scrCol:"#5B2BFF"}
+];
+const pv=document.getElementById("preview");
+pv.innerHTML=`<svg viewBox="0 0 800 500" role="img" aria-label="Stage preview for the selected cue">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB86B" stop-opacity=".5"/><stop offset="1" stop-color="#FFB86B" stop-opacity="0"/></linearGradient>
+<radialGradient id="sp"><stop offset="0" stop-color="#FFF6E0" stop-opacity=".9"/><stop offset="1" stop-color="#FFF6E0" stop-opacity="0"/></radialGradient></defs>
+<rect width="800" height="500" fill="#070c1c"/>
+<rect id="house" width="800" height="500" fill="#FFB86B" opacity=".3"/>
+<rect x="0" y="28" width="800" height="8" fill="#2C3A63"/>
+<rect id="scr" x="230" y="70" width="340" height="190" rx="4" fill="#1E2A4D"/>
+<text id="scrT" x="400" y="172" text-anchor="middle" font-family="Unbounded" font-weight="800" font-size="22" fill="#F5F1E8">WELCOME</text>
+<g id="beams" style="mix-blend-mode:screen">${[120,300,500,680].map((x,i)=>`<polygon class="bm" points="${x-8},36 ${x+8},36 ${x+(i<2?140:-20)},380 ${x+(i<2?20:-140)},380" fill="url(#bg)" opacity="0"/>`).join("")}</g>
+<rect x="90" y="300" width="620" height="60" fill="#1a2340"/><rect x="90" y="300" width="620" height="6" fill="#2C3A63"/>
+<ellipse id="spot" cx="560" cy="310" rx="70" ry="16" fill="url(#sp)" opacity="0"/>
+<rect x="540" y="250" width="40" height="52" fill="#2C3A63"/><circle cx="560" cy="236" r="10" fill="#8E9AC0"/><rect x="552" y="246" width="16" height="10" fill="#8E9AC0"/>
+<g fill="#0b1124">${Array.from({length:22},(_,i)=>`<circle cx="${20+i*36}" cy="${430+(i%2)*10}" r="18"/><rect x="${2+i*36}" y="${445+(i%2)*10}" width="36" height="60" rx="14"/>`).join("")}</g>
+</svg>`;
+const marks=document.getElementById("marks");
+CUES.forEach((c,i)=>{const b=document.createElement("button");b.innerHTML=`${c.t}<small>${c.n.split(" ")[0]}</small>`;b.onclick=()=>{scrub.value=i;setCue(i)};marks.appendChild(b)});
+const scrub=document.getElementById("scrub");
+function setCue(i){const c=CUES[i];
+  cTime.textContent=c.t;cName.textContent=c.n;cLight.textContent=c.light;cSound.textContent=c.sound;cScreen.textContent=c.screen;
+  pv.querySelector("#house").setAttribute("opacity",c.house*.35);
+  pv.querySelectorAll(".bm").forEach((b,j)=>b.setAttribute("opacity",c.beams[j]));
+  pv.querySelector("#bg").querySelectorAll("stop").forEach(s=>s.setAttribute("stop-color",c.beamCol));
+  pv.querySelector("#spot").setAttribute("opacity",c.spot);
+  pv.querySelector("#scr").setAttribute("fill",c.scrCol);pv.querySelector("#scrT").textContent=c.scr;
+  [...marks.children].forEach((m,j)=>m.setAttribute("aria-current",String(j===i)));
+  scrub.setAttribute("aria-valuetext",`${c.t} ${c.n}`);
+}
+scrub.addEventListener("input",()=>setCue(+scrub.value));setCue(2);
+
+/* brief chips + email */
+document.querySelectorAll(".chips").forEach(g=>g.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;
+  if(g.hasAttribute("data-single"))g.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  else b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"))}));
+document.getElementById("form").addEventListener("submit",e=>{e.preventDefault();
+  const pick=k=>[...document.querySelectorAll(`[data-k="${k}"] [aria-pressed="true"]`)].map(b=>b.textContent).join(", ");
+  const body=`Event type: ${pick("type")}\nGuests: ${pick("size")}\nNeeds: ${pick("needs")}\nDate and venue: ${document.getElementById("dv").value}`;
+  location.href=`mailto:${EMAIL}?subject=${encodeURIComponent("Event brief for JR Events")}&body=${encodeURIComponent(body)}`});
+</script>
+</body>
+</html>

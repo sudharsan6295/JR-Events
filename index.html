@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JR Events · 8 website design directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#F3F3F1;color:#151515;font-family:"Inter Tight",system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid #151515;outline-offset:3px}
+.wrap{width:min(1320px,94vw);margin-inline:auto}
+header{padding:56px 0 36px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end}
+h1{font-size:clamp(2.2rem,4.4vw,3.6rem);line-height:1;letter-spacing:-.035em;font-weight:700}
+header p{color:#555;max-width:52ch}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;padding-bottom:60px}
+.card{background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;border:1px solid #e4e4e0;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 50px -28px #0005}
+.frame{position:relative;aspect-ratio:16/9.6;overflow:hidden;background:#ddd}
+.frame iframe{position:absolute;top:0;left:0;width:1440px;height:864px;border:0;transform-origin:0 0;pointer-events:none}
+.body{padding:20px 22px 22px;display:grid;gap:10px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top h2{font-size:1.25rem;letter-spacing:-.02em}
+.sw{display:flex}
+.sw i{width:18px;height:18px;border-radius:50%;border:2px solid #fff;margin-left:-5px}
+.body p{color:#555;font-size:.95rem}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.meta span{font-size:.78rem;background:#F3F3F1;border-radius:999px;padding:4px 10px;font-weight:500}
+.meta span.sig{background:#151515;color:#fff}
+.notes{background:#151515;color:#eee;border-radius:18px;padding:34px;margin-bottom:60px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.notes h3{font-size:1.1rem;margin-bottom:10px}
+.notes ul{padding-left:18px;color:#bbb;display:grid;gap:6px;font-size:.95rem}
+@media (max-width:900px){header,.grid,.notes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>JR Events: eight homepage directions</h1>
+    <p>Each design has a different look and one interactive centrepiece built around backdrops or sound, the two things JR Events sells most. Open any one to try it at full size. They all work on phones too.</p>
+  </header>
+  <a href="site/index.html" style="display:flex;justify-content:space-between;align-items:center;gap:20px;background:#6B0F22;color:#FFF1D0;border-radius:18px;padding:26px 30px;margin-bottom:22px;text-decoration:none">
+    <span><strong style="font-size:1.3rem;display:block">Chosen direction: Curtain Call, full website</strong><span style="opacity:.8">Six pages: Home, Services, Events, Portfolio, About, Contact</span></span>
+    <span style="background:#C9A05B;color:#1A0509;padding:12px 20px;border-radius:999px;font-weight:700;white-space:nowrap">Open the site →</span>
+  </a>
+  <div class="grid" id="grid"></div>
+  <div class="notes">
+    <div><h3>Placeholders to replace before launch</h3><ul>
+      <li>WhatsApp number <code>910000000000</code>, phone and email in each file</li>
+      <li>Sample couple names, event titles and availability dates</li>
+      <li>Drawn illustrations: swap in real photos of JR Events setups where a design calls for them</li>
+    </ul></div>
+    <div><h3>How to view</h3><ul>
+      <li>Open this file in Chrome, Edge or Safari. Fonts load from Google Fonts, so you need an internet connection</li>
+      <li>Design 02 plays sound it makes itself (no audio files). Press play on the mixing desk</li>
+      <li>Every page is a single HTML file in the <code>designs</code> folder</li>
+    </ul></div>
+  </div>
+</div>
+<script>
+const D=[
+  {f:"01-backdrop-builder.html",t:"01 · Stage builder",d:"Visitors pick backdrop, colours, lighting and speakers, type the couple's names, and watch a live stage drawing change. One tap sends that exact setup on WhatsApp.",sig:"Live stage configurator",fit:["All events","Best for quote leads"],c:["#2A1533","#F2A93B","#E8B4B8"]},
+  {f:"02-soundcheck.html",t:"02 · Soundcheck",d:"Hardware-style mixing desk you can play: faders, meters and scenes (ceremony, reception, keynote, sangeet). Plus a rig sizer that suggests speakers and mics for your guest count.",sig:"Playable mixing desk",fit:["Audio-led","Corporate + DJ nights"],c:["#D8D5CE","#161616","#FF5A1F"]},
+  {f:"03-kolam-heritage.html",t:"03 · Kolam heritage",d:"Banana-leaf green and turmeric. A kolam draws itself in the hero and reacts to the cursor. Ceremonies run in order from engagement to reception, each with its own setup.",sig:"Self-drawing kolam",fit:["South Indian weddings","Traditional families"],c:["#1E4A2C","#E9A825","#C8321E"]},
+  {f:"04-curtain-call.html",t:"04 · Curtain call",d:"Velvet curtains part as you scroll to reveal a spotlit stage. A playbill lists services, the posters show past events, and a ticket-shaped form takes bookings.",sig:"Scroll-driven curtain reveal",fit:["Premium weddings","Galas & award nights"],c:["#6B0F22","#C9A05B","#FFF1D0"]},
+  {f:"05-light-rig-corporate.html",t:"05 · Light rig",d:"The headline sits in darkness until your cursor's spotlight finds it. A run-of-show scrubber shows lights, sound and screen cue by cue through an awards night.",sig:"Cursor spotlight + cue sheet",fit:["Corporate clients","Launches & conferences"],c:["#0E1630","#FFB86B","#5B8CFF"]},
+  {f:"06-bloom-wall.html",t:"06 · Bloom wall",d:"Bright, playful, made for Instagram-era couples. Visitors paint their own flower wall by dragging across it, then browse occasions and backdrop sizes.",sig:"Paint-your-own flower wall",fit:["Receptions & parties","Younger clients"],c:["#CDB8FF","#FF5B3A","#FFE07A"]},
+  {f:"07-planner-bento.html",t:"07 · Planner",d:"App-like bento layout. Guest count drives a live floor plan, stage size, speakers and crew. Availability calendar and add-ons build a ready-to-send WhatsApp brief.",sig:"Live floor-plan estimator",fit:["All events","Practical, fast decisions"],c:["#EEF0F3","#3D3BF3","#FF7A59"]},
+  {f:"08-before-after-reel.html",t:"08 · Before / after",d:"Full-screen reel of four venues. Drag the handle to see the empty hall become a mandap, a garden reception, a keynote stage and a sangeet dance floor.",sig:"Before/after transformation",fit:["Proof of work","Shows the venue change"],c:["#0B3B2E","#E9D7A8","#C8A24A"]}
+];
+const g=document.getElementById("grid");
+D.forEach(x=>{const a=document.createElement("a");a.className="card";a.href="designs/"+x.f;
+  a.innerHTML=`<div class="frame"><iframe src="designs/${x.f}" loading="lazy" tabindex="-1" aria-hidden="true" title=""></iframe></div>
+  <div class="body"><div class="top"><h2>${x.t}</h2><div class="sw">${x.c.map(c=>`<i style="background:${c}"></i>`).join("")}</div></div>
+  <p>${x.d}</p><div class="meta"><span class="sig">${x.sig}</span>${x.fit.map(f=>`<span>${f}</span>`).join("")}</div></div>`;
+  g.appendChild(a)});
+function fit(){document.querySelectorAll(".frame").forEach(f=>{f.querySelector("iframe").style.transform=`scale(${f.clientWidth/1440})`})}
+addEventListener("resize",fit);fit();
+</script>
+</body>
+</html>

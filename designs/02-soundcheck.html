@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JR Events · Sound that reaches the last row</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --alu:#D8D5CE; --panel:#E9E7E2; --ink:#161616; --graphite:#2A2A2A; --orange:#FF5A1F; --green:#39B54A; --amber:#F5B700;
+  --mono:"IBM Plex Mono",ui-monospace,monospace; --sans:"Archivo",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--alu);color:var(--ink);font-family:var(--sans);font-stretch:100%;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.wrap{width:min(1280px,94vw);margin-inline:auto}
+.mono{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
+
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:72px;border-bottom:1.5px solid var(--ink)}
+.logo{font-weight:900;font-stretch:125%;font-size:1.25rem;letter-spacing:-.01em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--orange);display:inline-block;box-shadow:0 0 0 3px var(--alu),0 0 0 4.5px var(--ink)}
+nav{display:flex;gap:26px}
+nav a{text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--panel);padding:13px 20px;border-radius:4px;text-decoration:none;font:600 .78rem var(--mono);letter-spacing:.08em;text-transform:uppercase;border:0;cursor:pointer}
+.btn:hover{background:var(--orange);color:var(--ink)}
+
+.hero{padding:56px 0 30px;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}
+h1{font-weight:900;font-stretch:125%;font-size:clamp(2.6rem,7.2vw,6.6rem);line-height:.86;letter-spacing:-.03em;text-transform:uppercase}
+h1 span{color:var(--orange)}
+.hero p{max-width:34ch;font-size:1.05rem}
+
+/* console */
+.console{margin:30px 0 90px;background:var(--panel);border:1.5px solid var(--ink);border-radius:14px;box-shadow:0 2px 0 var(--ink),0 30px 60px -30px #0006;display:grid;grid-template-columns:1fr 300px;overflow:hidden}
+.strips{display:grid;grid-template-columns:repeat(5,1fr);border-right:1.5px solid var(--ink)}
+.strip{padding:18px 14px 22px;display:flex;flex-direction:column;align-items:center;gap:16px;border-right:1px solid #0002}
+.strip:last-child{border-right:0}
+.strip .name{font:600 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--panel);padding:4px 8px;border-radius:3px;width:100%;text-align:center}
+.knob{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#555,#111 70%);position:relative;box-shadow:0 2px 0 #0004}
+.knob::after{content:"";position:absolute;left:50%;top:5px;width:3px;height:14px;background:var(--orange);transform:translateX(-50%);border-radius:2px}
+.channel{display:flex;gap:12px;align-items:stretch;height:220px}
+.fader{position:relative;width:34px;height:100%;cursor:ns-resize;touch-action:none}
+.fader .track{position:absolute;left:50%;top:6px;bottom:6px;width:6px;transform:translateX(-50%);background:var(--ink);border-radius:3px}
+.fader .ticks{position:absolute;inset:6px 0;background:repeating-linear-gradient(to bottom,#0005 0 1px,transparent 1px 22px);mask:linear-gradient(90deg,#000 0 8px,transparent 8px 26px,#000 26px)}
+.fader .cap{position:absolute;left:0;width:34px;height:22px;background:linear-gradient(#3a3a3a,#111);border-radius:3px;box-shadow:0 3px 0 #0005;transform:translateY(50%)}
+.fader .cap::after{content:"";position:absolute;left:4px;right:4px;top:10px;height:2px;background:var(--panel)}
+.fader:focus-visible .cap{outline:2px solid var(--orange);outline-offset:2px}
+.meter{width:10px;display:flex;flex-direction:column-reverse;gap:3px;padding:6px 0}
+.meter i{flex:1;border-radius:1px;background:#0001}
+.meter i.on{background:var(--green)}.meter i.on.hot{background:var(--amber)}.meter i.on.clip{background:var(--orange)}
+.mute{font:600 .7rem var(--mono);letter-spacing:.08em;border:1.5px solid var(--ink);background:transparent;padding:6px 10px;border-radius:3px;cursor:pointer;width:100%}
+.mute[aria-pressed="true"]{background:var(--orange)}
+.val{font:500 .72rem var(--mono)}
+
+.master{padding:20px;display:flex;flex-direction:column;gap:18px;background:var(--graphite);color:var(--panel)}
+.lcd{background:#1b2a1d;color:#9ff0a8;font:500 .82rem/1.5 var(--mono);padding:14px;border-radius:6px;box-shadow:inset 0 2px 8px #000a;min-height:96px;text-shadow:0 0 6px #9ff0a866}
+.play{width:100%;justify-content:center;background:var(--orange);color:var(--ink);padding:18px;font-size:.85rem}
+.play:hover{background:var(--panel)}
+.scenes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.scenes button{font:600 .7rem var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:12px 8px;background:#3a3a3a;color:var(--panel);border:0;border-radius:4px;cursor:pointer;text-align:left}
+.scenes button[aria-pressed="true"]{background:var(--panel);color:var(--ink)}
+.master .note{font:400 .72rem/1.5 var(--mono);color:#aaa}
+.bigmeter{display:flex;gap:4px;height:14px}.bigmeter i{flex:1;background:#444;border-radius:1px}.bigmeter i.on{background:var(--green)}.bigmeter i.on.hot{background:var(--amber)}.bigmeter i.on.clip{background:var(--orange)}
+
+/* sections */
+section{padding:90px 0;border-top:1.5px solid var(--ink)}
+h2{font-weight:900;font-stretch:118%;font-size:clamp(2rem,4.4vw,3.6rem);line-height:.92;letter-spacing:-.025em;text-transform:uppercase;max-width:16ch}
+.split{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:start}
+.calc{background:var(--panel);border:1.5px solid var(--ink);border-radius:10px;padding:28px}
+.row{margin-bottom:22px}
+.row label,.row .lbl{display:flex;justify-content:space-between;margin-bottom:10px}
+input[type=range]{width:100%;accent-color:var(--orange);height:24px}
+.seg{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.seg button{flex:1;padding:11px 6px;font:600 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;background:transparent;border:0;border-right:1.5px solid var(--ink);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.spec{border-top:1.5px solid var(--ink)}
+.spec div{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;border-bottom:1px solid #0003}
+.spec strong{font-weight:900;font-stretch:125%;font-size:2rem;line-height:1}
+.fine{font:400 .75rem var(--mono);margin-top:14px;color:#555}
+
+.uses{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--ink);border-radius:10px;overflow:hidden;margin-top:44px}
+.use{padding:28px;border-right:1.5px solid var(--ink);background:var(--panel)}
+.use:last-child{border-right:0}
+.use h3{font-weight:800;font-stretch:115%;font-size:1.5rem;text-transform:uppercase;margin:10px 0 14px}
+.use ul{list-style:none;display:grid;gap:8px}
+.use li{padding-left:18px;position:relative}
+.use li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--orange)}
+
+.cta{background:var(--ink);color:var(--panel);padding:80px 0}
+.cta .wrap{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.cta h2{color:var(--panel)}
+.cta .btn{background:var(--orange);color:var(--ink);padding:18px 26px}
+footer{background:var(--ink);color:#888;padding:0 0 30px}
+footer .wrap{display:flex;justify-content:space-between;border-top:1px solid #333;padding-top:20px}
+
+@media (max-width:1020px){
+  .console{grid-template-columns:1fr}.strips{border-right:0;border-bottom:1.5px solid var(--ink);overflow-x:auto;grid-template-columns:repeat(5,minmax(110px,1fr))}
+  .split{grid-template-columns:1fr}.uses{grid-template-columns:1fr}.use{border-right:0;border-bottom:1.5px solid var(--ink)}
+  .hero{grid-template-columns:1fr}nav{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#"><i></i>JR EVENTS</a>
+  <nav class="mono"><a href="#desk">Soundcheck</a><a href="#size">Size your rig</a><a href="#events">Events</a></nav>
+  <a class="btn" href="#contact">Get a quote</a>
+</div></header>
+
+<main class="wrap" id="desk">
+  <div class="hero">
+    <h1>Sound that reaches <span>the last row.</span></h1>
+    <div><p class="mono" style="margin-bottom:10px">Audio · Backdrops · Stage</p>
+      <p>Weddings, receptions and corporate events, mixed live by an engineer who stays the whole night. Press play and move the faders to hear how we balance a room.</p></div>
+  </div>
+
+  <div class="console" role="group" aria-label="Interactive mixing desk">
+    <div class="strips" id="strips"></div>
+    <div class="master">
+      <div class="lcd" id="lcd" aria-live="polite">JR EVENTS DESK v1<br>SCENE: RECEPTION<br>STATUS: STANDBY</div>
+      <button class="btn play" id="play" aria-pressed="false">▶ Play soundcheck</button>
+      <div><div class="mono" style="color:#aaa;margin-bottom:8px">Master</div><div class="bigmeter" id="masterMeter"></div></div>
+      <div><div class="mono" style="color:#aaa;margin-bottom:8px">Scenes</div>
+        <div class="scenes" id="scenes">
+          <button data-s="ceremony" aria-pressed="false">Ceremony</button>
+          <button data-s="reception" aria-pressed="true">Reception</button>
+          <button data-s="keynote" aria-pressed="false">Keynote</button>
+          <button data-s="sangeet" aria-pressed="false">Sangeet</button>
+        </div></div>
+      <p class="note">Each scene is how we'd set the desk for that kind of event: speech up front for a keynote, bass and drums for the dance floor.</p>
+    </div>
+  </div>
+</main>
+
+<section id="size"><div class="wrap split">
+  <div>
+    <p class="mono" style="margin-bottom:14px">Rig sizer</p>
+    <h2>How much sound does your hall need?</h2>
+    <p style="margin-top:20px;max-width:40ch">Too little and the back tables can't hear the speeches. Too much and the front row leaves early. Set your numbers and see roughly what we'd bring.</p>
+  </div>
+  <div class="calc">
+    <div class="row"><label for="guests" class="mono"><span>Guests</span><span id="gOut">400</span></label>
+      <input type="range" id="guests" min="50" max="3000" step="50" value="400"></div>
+    <div class="row"><span class="lbl mono">Venue</span>
+      <div class="seg" data-k="venue"><button aria-pressed="true" data-v="hall">Indoor hall</button><button aria-pressed="false" data-v="ballroom">Hotel ballroom</button><button aria-pressed="false" data-v="lawn">Open lawn</button></div></div>
+    <div class="row"><span class="lbl mono">Mostly</span>
+      <div class="seg" data-k="use"><button aria-pressed="false" data-v="speech">Speeches</button><button aria-pressed="true" data-v="music">Music &amp; dance</button><button aria-pressed="false" data-v="live">Live band</button></div></div>
+    <div class="spec" id="spec"></div>
+    <p class="fine">A starting point, not a quote. We confirm after seeing the venue.</p>
+  </div>
+</div></section>
+
+<section id="events"><div class="wrap">
+  <h2>What good audio means at each event</h2>
+  <div class="uses">
+    <div class="use"><span class="mono">Corporate</span><h3>Every word clear</h3><ul><li>Podium and lapel mics, with spares</li><li>Laptop and video playback</li><li>Feed for live streaming and recording</li><li>Quiet background music between sessions</li></ul></div>
+    <div class="use"><span class="mono">Weddings</span><h3>Vows, then music</h3><ul><li>Mics for the officiant and the couple</li><li>Amplified live instruments</li><li>Speakers placed for the guests, not the stage</li><li>Music cues timed to each ritual</li></ul></div>
+    <div class="use"><span class="mono">Receptions</span><h3>A dance floor that fills</h3><ul><li>DJ setup with subwoofers</li><li>Wireless mics for toasts</li><li>Lighting synced to the music</li><li>Volume kept low near the dining area</li></ul></div>
+  </div>
+</div></section>
+
+<div class="cta" id="contact"><div class="wrap">
+  <h2>Tell us the hall. We'll bring the sound.</h2>
+  <a class="btn" href="tel:+910000000000">Call for a site visit →</a>
+</div></div>
+<footer><div class="wrap mono"><span>© JR Events</span><span>Sound · Backdrops · Lighting</span></div></footer>
+
+<script>
+let ctx,master,masterAn,chans={},playing=false,timer,nextTime=0,stepIdx=0;
+/* ---------- channel strips ---------- */
+const CH=[
+  {id:"mic",name:"Mics"},{id:"keys",name:"Keys"},{id:"bass",name:"Bass"},{id:"drums",name:"Drums"},{id:"crowd",name:"Room"}
+];
+const SCENES={
+  ceremony:{mic:.85,keys:.6,bass:.25,drums:0,crowd:.2,label:"CEREMONY"},
+  reception:{mic:.5,keys:.55,bass:.75,drums:.8,crowd:.35,label:"RECEPTION"},
+  keynote:{mic:.95,keys:.2,bass:0,drums:0,crowd:.15,label:"KEYNOTE"},
+  sangeet:{mic:.6,keys:.7,bass:.9,drums:.95,crowd:.5,label:"SANGEET"}
+};
+const levels={...SCENES.reception};const muted={};let scene="reception";
+const stripsEl=document.getElementById("strips");
+CH.forEach(c=>{
+  const el=document.createElement("div");el.className="strip";
+  el.innerHTML=`<div class="name">${c.name}</div><div class="knob" aria-hidden="true"></div>
+  <div class="channel"><div class="fader" tabindex="0" role="slider" aria-label="${c.name} volume" aria-valuemin="0" aria-valuemax="100" data-ch="${c.id}"><div class="ticks"></div><div class="track"></div><div class="cap"></div></div>
+  <div class="meter" data-m="${c.id}">${"<i></i>".repeat(14)}</div></div>
+  <div class="val" data-v="${c.id}"></div><button class="mute" aria-pressed="false" data-mute="${c.id}">MUTE</button>`;
+  stripsEl.appendChild(el);
+});
+document.getElementById("masterMeter").innerHTML="<i></i>".repeat(24);
+
+function drawFader(id){
+  const f=document.querySelector(`.fader[data-ch="${id}"]`),v=levels[id];
+  f.querySelector(".cap").style.bottom=`calc(${v*100}% - ${v*22}px + 0px)`;
+  f.querySelector(".cap").style.transform="none";
+  f.setAttribute("aria-valuenow",Math.round(v*100));
+  const db=v<=0?"-∞":(20*Math.log10(v)).toFixed(1);
+  document.querySelector(`[data-v="${id}"]`).textContent=`${db} dB`;
+  setGain(id);
+}
+document.querySelectorAll(".fader").forEach(f=>{
+  const id=f.dataset.ch;
+  const setFromY=y=>{const r=f.getBoundingClientRect();levels[id]=Math.min(1,Math.max(0,1-(y-r.top-11)/(r.height-22)));drawFader(id)};
+  f.addEventListener("pointerdown",e=>{f.setPointerCapture(e.pointerId);setFromY(e.clientY)});
+  f.addEventListener("pointermove",e=>{if(f.hasPointerCapture(e.pointerId))setFromY(e.clientY)});
+  f.addEventListener("keydown",e=>{const d={ArrowUp:.05,ArrowRight:.05,ArrowDown:-.05,ArrowLeft:-.05,PageUp:.2,PageDown:-.2}[e.key];if(d!==undefined){e.preventDefault();levels[id]=Math.min(1,Math.max(0,levels[id]+d));drawFader(id)}});
+  drawFader(id);
+});
+document.querySelectorAll("[data-mute]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.mute;muted[id]=!muted[id];b.setAttribute("aria-pressed",String(!!muted[id]));setGain(id)}));
+
+let anim=null;
+function loadScene(s){
+  scene=s;document.querySelectorAll("#scenes button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.s===s)));
+  const from={...levels},to=SCENES[s],t0=performance.now();
+  cancelAnimationFrame(anim);
+  const step=t=>{const k=Math.min(1,(t-t0)/600),e=1-Math.pow(1-k,3);CH.forEach(c=>{levels[c.id]=from[c.id]+(to[c.id]-from[c.id])*e;drawFader(c.id)});if(k<1)anim=requestAnimationFrame(step)};
+  anim=requestAnimationFrame(step);updateLcd();
+}
+document.getElementById("scenes").addEventListener("click",e=>{const b=e.target.closest("button");if(b)loadScene(b.dataset.s)});
+
+/* ---------- audio engine (all synthesized, no files) ---------- */
+const BPM=104,STEP=60/BPM/4;
+const CHORDS=[[57,60,64],[53,57,60],[48,52,55],[55,59,62]]; // Am F C G
+const MEL=[69,null,72,null,71,69,null,67,69,null,64,null,null,null,null,null];
+const mtof=m=>440*Math.pow(2,(m-69)/12);
+function setupAudio(){
+  ctx=new (window.AudioContext||window.webkitAudioContext)();
+  master=ctx.createGain();master.gain.value=.8;
+  masterAn=ctx.createAnalyser();masterAn.fftSize=512;
+  master.connect(masterAn);masterAn.connect(ctx.destination);
+  CH.forEach(c=>{const g=ctx.createGain(),an=ctx.createAnalyser();an.fftSize=512;g.connect(an);an.connect(master);chans[c.id]={g,an};setGain(c.id)});
+  const len=ctx.sampleRate*2,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+  // crowd murmur: looped filtered noise
+  const n=ctx.createBufferSource();n.buffer=buf;n.loop=true;const bp=ctx.createBiquadFilter();bp.type="bandpass";bp.frequency.value=500;bp.Q.value=.8;const ng=ctx.createGain();ng.gain.value=.35;n.connect(bp);bp.connect(ng);ng.connect(chans.crowd.g);n.start();
+  ctx.noiseBuf=buf;
+}
+function setGain(id){if(!chans[id])return;chans[id].g.gain.setTargetAtTime(muted[id]?0:levels[id]*levels[id],ctx.currentTime,.03)}
+function env(node,t,a,peak,dec){node.gain.setValueAtTime(0,t);node.gain.linearRampToValueAtTime(peak,t+a);node.gain.exponentialRampToValueAtTime(.0001,t+dec)}
+function voice(type,freq,t,dur,peak,dest,filter){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=freq;let out=o;if(filter){const f=ctx.createBiquadFilter();f.type="lowpass";f.frequency.value=filter;o.connect(f);out=f}out.connect(g);g.connect(dest);env(g,t,.01,peak,dur);o.start(t);o.stop(t+dur+.05);return o}
+function schedule(t,i){
+  const bar=Math.floor(i/16)%4,s=i%16,ch=CHORDS[bar];
+  if(s===0||s===8)ch.forEach(m=>voice("triangle",mtof(m),t,STEP*7,.09,chans.keys.g));
+  if(s%4===0)voice("sawtooth",mtof(ch[0]-24),t,STEP*3,.35,chans.bass.g,400);
+  if(s===0||s===8||s===10){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(40,t+.15);o.connect(g);g.connect(chans.drums.g);env(g,t,.002,.9,.3);o.start(t);o.stop(t+.35)}
+  if(s===4||s===12){const n=ctx.createBufferSource();n.buffer=ctx.noiseBuf;const f=ctx.createBiquadFilter();f.type="bandpass";f.frequency.value=1800;const g=ctx.createGain();n.connect(f);f.connect(g);g.connect(chans.drums.g);env(g,t,.002,.5,.18);n.start(t,Math.random());n.stop(t+.2)}
+  if(s%2===0){const n=ctx.createBufferSource();n.buffer=ctx.noiseBuf;const f=ctx.createBiquadFilter();f.type="highpass";f.frequency.value=8000;const g=ctx.createGain();n.connect(f);f.connect(g);g.connect(chans.drums.g);env(g,t,.001,.12,.05);n.start(t,Math.random());n.stop(t+.06)}
+  const m=MEL[s];if(m&&bar%2===0){const o=voice("sine",mtof(m),t,STEP*3,.22,chans.mic.g);const lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=5.5;lg.gain.value=4;lfo.connect(lg);lg.connect(o.frequency);lfo.start(t);lfo.stop(t+STEP*3)}
+}
+function tick(){while(nextTime<ctx.currentTime+.12){schedule(nextTime,stepIdx);nextTime+=STEP;stepIdx++}}
+const playBtn=document.getElementById("play");
+playBtn.addEventListener("click",async()=>{
+  if(!ctx)setupAudio();
+  if(!playing){await ctx.resume();nextTime=ctx.currentTime+.05;timer=setInterval(tick,25);playing=true;playBtn.textContent="■ Stop soundcheck"}
+  else{clearInterval(timer);await ctx.suspend();playing=false;playBtn.textContent="▶ Play soundcheck"}
+  playBtn.setAttribute("aria-pressed",String(playing));updateLcd();
+});
+function updateLcd(){document.getElementById("lcd").innerHTML=`JR EVENTS DESK v1<br>SCENE: ${SCENES[scene].label}<br>STATUS: ${playing?"LIVE ● 104 BPM":"STANDBY"}`}
+
+/* meters */
+const buf=new Float32Array(512);
+function level(an){an.getFloatTimeDomainData(buf);let s=0;for(let i=0;i<buf.length;i++)s+=buf[i]*buf[i];return Math.min(1,Math.pow(Math.sqrt(s/buf.length)*5,.6))}
+function paint(el,v){const segs=el.children,n=segs.length,on=Math.round(v*n);for(let i=0;i<n;i++){segs[i].className=i<on?("on"+(i>=n*.85?" clip":i>=n*.65?" hot":"")):""}}
+const peaks={};
+function meterLoop(){
+  if(playing){CH.forEach(c=>{const v=level(chans[c.id].an);peaks[c.id]=Math.max(v,(peaks[c.id]||0)*.9);paint(document.querySelector(`[data-m="${c.id}"]`),peaks[c.id])});paint(document.getElementById("masterMeter"),level(masterAn)*.8)}
+  else{document.querySelectorAll(".meter,#masterMeter").forEach(m=>paint(m,0))}
+  requestAnimationFrame(meterLoop);
+}
+meterLoop();
+
+/* ---------- rig sizer ---------- */
+const calc={guests:400,venue:"hall",use:"music"};
+function sizeRig(){
+  const g=calc.guests,out=calc.venue==="lawn"?1.5:calc.venue==="ballroom"?.9:1;
+  const per=calc.use==="speech"?160:calc.use==="music"?120:100;
+  const tops=Math.max(2,Math.ceil(g*out/per/2)*2);
+  const subs=calc.use==="speech"?0:Math.max(1,Math.ceil(g*out/280));
+  const mics=calc.use==="speech"?4+Math.ceil(g/600):calc.use==="live"?10:2+Math.ceil(g/1000);
+  const crew=1+Math.ceil(g/800)+(calc.use==="live"?1:0);
+  const kw=((tops*.6+subs*1.2+2)*1).toFixed(1);
+  document.getElementById("spec").innerHTML=[
+    ["Main speakers",tops],["Subwoofers",subs||"—"],["Wireless mics",mics],["Sound crew on the day",crew],["Power needed",kw+" kW"]
+  ].map(([k,v])=>`<div><span class="mono">${k}</span><strong>${v}</strong></div>`).join("");
+}
+const gIn=document.getElementById("guests");
+gIn.addEventListener("input",()=>{calc.guests=+gIn.value;document.getElementById("gOut").textContent=gIn.value;sizeRig()});
+document.querySelectorAll(".seg").forEach(s=>s.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;calc[s.dataset.k]=b.dataset.v;s.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));sizeRig()}));
+sizeRig();
+</script>
+</body>
+</html>
