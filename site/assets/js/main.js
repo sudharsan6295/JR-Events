@@ -14,8 +14,8 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const waLink = text => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
 
 /* ---------- contact details everywhere ---------- */
-$$("[data-phone]").forEach(el => { el.href = "tel:" + CONFIG.phone.replace(/\s/g, ""); if (!el.children.length && !el.textContent.trim()) el.textContent = CONFIG.phone; });
-$$("[data-email]").forEach(el => { el.href = "mailto:" + CONFIG.email; if (!el.children.length && !el.textContent.trim()) el.textContent = CONFIG.email; });
+$$("[data-phone]").forEach(el => { el.href = "tel:" + CONFIG.phone.replace(/\s/g, ""); if (!el.children.length) el.textContent = CONFIG.phone; });
+$$("[data-email]").forEach(el => { el.href = "mailto:" + CONFIG.email; if (!el.children.length) el.textContent = CONFIG.email; });
 $$("[data-wa]").forEach(el => { el.href = waLink(el.dataset.wa || "Hi JR Events, I'd like to plan an event."); el.target = "_blank"; el.rel = "noopener"; });
 $$("[data-phone-text]").forEach(el => el.textContent = CONFIG.phone);
 $$("[data-email-text]").forEach(el => el.textContent = CONFIG.email);
