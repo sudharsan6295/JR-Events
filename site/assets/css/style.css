@@ -6,13 +6,11 @@
 @font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(../fonts/manrope-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(../fonts/manrope-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 :root{
-  --void:#08030A; --night:#0D0409; --panel:#170810; --wine:#5A0B22;
+  --void:#08030A; --night:#0D0409; --panel:#170810;
   --rose:#FF3D6E; --champ:#F2D49B; --peach:#FFB08A; --white:#F7F1EA;
-  --muted:#A8939A; --line:rgba(255,255,255,.1); --line-hi:rgba(255,255,255,.2);
+  --cream:#D9CBC6; --muted:#A8939A; --line:rgba(255,255,255,.1); --line-hi:rgba(255,255,255,.2);
   --glass:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.018));
   --glow:linear-gradient(120deg,var(--champ),var(--peach) 45%,var(--rose));
-  /* legacy names kept so older markup still resolves */
-  --velvet:var(--rose); --brass:var(--champ); --spot:var(--white); --cream:#D9CBC6; --deep:var(--void);
   --display:"Syne",system-ui,sans-serif; --body:"Manrope",system-ui,sans-serif;
   --wrap:min(1200px,92vw); --radius:22px;
   --px:50vw; --py:30vh;
@@ -329,3 +327,29 @@ a.card:hover,.card:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px v
 .draft-note{padding:18px 22px;border-radius:16px;background:rgba(255,61,110,.1);box-shadow:inset 0 0 0 1px rgba(255,61,110,.45);color:var(--white)!important}
 .foot-bottom a{color:var(--muted);text-decoration:none}
 .foot-bottom a:hover{color:var(--white)}
+
+/* small layout helpers (replace former inline style attributes) */
+.u-ai-center{align-items:center!important}
+.u-ai-start{align-items:start!important}
+.u-as-start{align-self:start!important}
+.u-b0{border:0!important}
+.u-flex{display:flex!important}
+.u-fs-sm{font-size:.85rem!important}
+.u-gap-20{gap:20px!important}
+.u-ib{display:inline-block!important}
+.u-mb-10{margin-bottom:10px!important}
+.u-mb-22{margin-bottom:22px!important}
+.u-minh-52{min-height:52vh!important}
+.u-mt-10{margin-top:10px!important}
+.u-mt-14{margin-top:14px!important}
+.u-mt-18{margin-top:18px!important}
+.u-mt-20{margin-top:20px!important}
+.u-mt-22{margin-top:22px!important}
+.u-mt-24{margin-top:24px!important}
+.u-mt-28{margin-top:28px!important}
+.u-mw-50{max-width:50ch!important}
+.u-mw-56{max-width:56ch!important}
+.u-mx-auto{margin-left:auto!important;margin-right:auto!important}
+.u-nodeco{text-decoration:none!important}
+.u-pb-80{padding-bottom:80px!important}
+.u-rel{position:relative!important}
