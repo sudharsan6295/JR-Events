@@ -17,6 +17,26 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const waLink = text => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
 
+/* ---------- analytics hook ----------
+   Sends nothing on its own: no tracker is installed. If an analytics script is added
+   later (Plausible, or Google Tag Manager via dataLayer), these events reach it:
+   "Booking form sent", "WhatsApp tap", "Call tap", "Email tap". Never pass names,
+   phone numbers or other personal details in props. */
+function track(event, props = {}) {
+  try {
+    if (typeof window.plausible === "function") window.plausible(event, { props });
+    else if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event, ...props });
+  } catch (err) { /* analytics must never break the page */ }
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest("a[href]");
+  if (!a) return;
+  const page = location.pathname.split("/").pop() || "index.html";
+  if (a.href.startsWith("https://wa.me/")) track("WhatsApp tap", { page });
+  else if (a.href.startsWith("tel:")) track("Call tap", { page });
+  else if (a.href.startsWith("mailto:")) track("Email tap", { page });
+});
+
 /* ---------- contact details everywhere ---------- */
 $$("[data-phone]").forEach(el => { el.href = "tel:" + CONFIG.phone.replace(/\s/g, ""); if (!el.children.length) el.textContent = CONFIG.phone; });
 $$("[data-email]").forEach(el => { el.href = "mailto:" + CONFIG.email; if (!el.children.length) el.textContent = CONFIG.email; });
@@ -188,6 +208,7 @@ $$("form[data-wa-form]").forEach(form => form.addEventListener("submit", e => {
   for (const [k, v] of f.entries()) if (k !== "services" && String(v).trim()) lines.push(`${k}: ${v}`);
   if (services.length) lines.push(`Services: ${services.join(", ")}`);
   const url = waLink(lines.join("\n"));
+  track("Booking form sent", { page: location.pathname.split("/").pop() || "index.html", occasion: String(f.get("Occasion") || "not given") });
   form.reset();
   try { window.open(url, "_blank", "noopener"); } catch (err) { /* some embedded viewers block pop-ups; the link below still works */ }
   const note = $(".form-note", form);
